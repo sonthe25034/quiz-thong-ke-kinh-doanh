@@ -1,0 +1,2314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Thống Kê Trong Kinh Doanh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --secondary: #06b6d4;
+      --success: #10b981;
+      --success-light: #ecfdf5;
+      --danger: #ef4444;
+      --danger-light: #fef2f2;
+      --warning: #f59e0b;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 20px 30px -10px rgba(79, 70, 229, 0.12);
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: #1e1b4b;
+      --secondary: #0891b2;
+      --success: #059669;
+      --success-light: #064e3b;
+      --danger: #dc2626;
+      --danger-light: #450a0a;
+      --warning: #d97706;
+      --bg-main: #0b0f19;
+      --bg-card: #131b2e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.5);
+      --shadow-lg: 0 20px 30px -10px rgba(99, 102, 241, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-icon {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--border);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Mode Banner & Filters */
+    .hero-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 50%, #06b6d4 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 650px;
+      margin-bottom: 1.5rem;
+    }
+
+    .mode-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .mode-tab {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mode-tab:hover, .mode-tab.active {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.75rem;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      white-space: nowrap;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Layout Grid */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 992px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+    }
+
+    .question-counter {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Options */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .option-item:hover:not(.disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateX(4px);
+    }
+
+    .option-prefix {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-item:hover .option-prefix {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* State classes */
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .option-item.selected .option-prefix {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .option-item.correct {
+      border-color: var(--success) !important;
+      background: var(--success-light) !important;
+      color: var(--text-main);
+    }
+    .option-item.correct .option-prefix {
+      background: var(--success) !important;
+      color: white !important;
+      border-color: var(--success) !important;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-light) !important;
+      color: var(--text-main);
+    }
+    .option-item.wrong .option-prefix {
+      background: var(--danger) !important;
+      color: white !important;
+      border-color: var(--danger) !important;
+    }
+
+    .option-item.disabled {
+      cursor: default;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      border-left: 4px solid var(--primary);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .explanation-content {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Controls */
+    .quiz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-main);
+      border-color: var(--text-muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Sidebar / Palette */
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .timer-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--danger-light);
+      color: var(--danger);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.4rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-container {
+      height: 8px;
+      background: var(--border);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 0.6rem 0.4rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-main);
+    }
+
+    .stat-num {
+      font-weight: 800;
+      font-size: 1.1rem;
+      font-family: var(--font-mono);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .stat-correct .stat-num { color: var(--success); }
+    .stat-wrong .stat-num { color: var(--danger); }
+    .stat-unanswered .stat-num { color: var(--text-muted); }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-btn {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .q-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .q-btn.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      font-weight: 800;
+    }
+
+    .q-btn.answered {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .q-btn.q-correct {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .q-btn.q-wrong {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Modal / Result View */
+    .result-view {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      display: none;
+    }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--score-pct) * 1%), var(--border) 0);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-circle-inner {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-percentage {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--primary);
+    }
+
+    .score-fraction {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-feedback {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* All-Questions Study List Mode */
+    .study-list {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .study-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .study-q-num {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .study-options {
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .study-opt {
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .study-opt.is-correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3rem;
+    }
+
+    /* Print styling */
+    @media print {
+      header, .filter-bar, .quiz-controls, .sidebar-card, footer {
+        display: none !important;
+      }
+      .quiz-layout {
+        display: block;
+      }
+      .quiz-card, .study-item {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">📊</div>
+        <div>
+          <div>Quiz Thống Kê Kinh Doanh</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <button class="btn-icon" id="themeToggleBtn" title="Chuyển chế độ sáng/tối">🌓</button>
+        <button class="btn-icon" id="soundToggleBtn" title="Bật/Tắt âm thanh">🔊</button>
+        <button class="btn-icon" id="printBtn" title="In / Xuất đề ôn tập">🖨️</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Banner -->
+    <div class="hero-card">
+      <h1 class="hero-title">Trắc Nghiệm Thống Kê Trong Kinh Doanh</h1>
+      <p class="hero-subtitle">Ngân hàng 60+ câu hỏi ôn tập theo chuẩn tài liệu học phần. Hỗ trợ luyện tập phản hồi tức thì, thi thử có bấm giờ và xem lời giải chi tiết.</p>
+      
+      <div class="mode-badges">
+        <button class="mode-tab active" data-mode="practice" id="modePracticeBtn">
+          <span>🎯</span> Chế Độ Luyện Tập
+        </button>
+        <button class="mode-tab" data-mode="exam" id="modeExamBtn">
+          <span>⏱️</span> Thi Thử (Bấm Giờ)
+        </button>
+        <button class="mode-tab" data-mode="study" id="modeStudyBtn">
+          <span>📖</span> Toàn Bộ Đáp Án & Lời Giải
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-chapter="all">Tất cả chương (60 câu)</button>
+      <button class="filter-btn" data-chapter="1">Chương 1: Giới thiệu</button>
+      <button class="filter-btn" data-chapter="2">Chương 2: Bảng & Biểu đồ</button>
+      <button class="filter-btn" data-chapter="3">Chương 3: Đại lượng số</button>
+      <button class="filter-btn" data-chapter="4">Chương 4: Phân phối xác suất</button>
+      <button class="filter-btn" data-chapter="6">Chương 6: Ước lượng khoảng</button>
+    </div>
+
+    <!-- Quiz Layout (Practice & Exam Mode) -->
+    <div class="quiz-layout" id="interactiveQuizView">
+      <!-- Main Question Area -->
+      <div>
+        <div class="quiz-card" id="questionCard">
+          <div class="quiz-meta">
+            <span class="chapter-tag" id="qChapterTag">Chương 1</span>
+            <span class="question-counter" id="qCounter">Câu 1 / 60</span>
+          </div>
+
+          <div class="question-title" id="qTitle">Đang tải câu hỏi...</div>
+
+          <div class="options-grid" id="qOptions">
+            <!-- Options dynamically injected -->
+          </div>
+
+          <div class="explanation-box" id="qExplanation" style="display: none;">
+            <div class="explanation-header">
+              <span>💡</span> Lời giải thích chi tiết:
+            </div>
+            <div class="explanation-content" id="qExplanationText"></div>
+          </div>
+
+          <div class="quiz-controls">
+            <button class="btn btn-secondary" id="prevBtn">← Câu trước</button>
+            <button class="btn btn-secondary" id="restartFilterBtn">🔄 Làm lại phần này</button>
+            <button class="btn btn-primary" id="nextBtn">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <!-- Result View (Hidden initially) -->
+        <div class="quiz-card result-view" id="resultCard">
+          <div class="score-circle" id="scoreCircle" style="--score-pct: 0;">
+            <div class="score-circle-inner">
+              <div class="score-percentage" id="scorePct">0%</div>
+              <div class="score-fraction" id="scoreFraction">0/0</div>
+            </div>
+          </div>
+          <h2 class="result-title" id="resultTitle">Hoàn Thành Bài Thi!</h2>
+          <p class="result-feedback" id="resultFeedback">Bạn đã hoàn thành tất cả các câu hỏi được chọn.</p>
+          
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retryExamBtn">🔄 Thi lại lần nữa</button>
+            <button class="btn btn-secondary" id="reviewMistakesBtn">❌ Xem lại các câu sai</button>
+            <button class="btn btn-secondary" id="viewAllExplanationsBtn">📖 Xem toàn bộ lời giải</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside>
+        <div class="sidebar-card">
+          <div class="sidebar-title">
+            <span>Tiến độ làm bài</span>
+            <div class="timer-badge" id="timerBadge" style="display: none;">
+              <span>⏱️</span> <span id="timerText">45:00</span>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item stat-correct">
+              <div class="stat-num" id="statCorrect">0</div>
+              <div class="stat-label">Đúng</div>
+            </div>
+            <div class="stat-item stat-wrong">
+              <div class="stat-num" id="statWrong">0</div>
+              <div class="stat-label">Sai</div>
+            </div>
+            <div class="stat-item stat-unanswered">
+              <div class="stat-num" id="statUnanswered">0</div>
+              <div class="stat-label">Còn lại</div>
+            </div>
+          </div>
+
+          <div class="question-grid" id="questionGrid">
+            <!-- Numbers injected -->
+          </div>
+
+          <div class="sidebar-actions">
+            <button class="btn btn-primary" id="submitExamBtn" style="display: none; width: 100%;">
+              📝 Nộp bài thi
+            </button>
+            <button class="btn btn-secondary" id="shuffleBtn" style="width: 100%;">
+              🔀 Đảo thứ tự câu hỏi
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Study List Mode (All Questions & Explanations) -->
+    <div class="study-list" id="studyListView">
+      <!-- Injected list of all questions with answers & explanations -->
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Hệ thống trắc nghiệm ôn tập Thống Kê Trong Kinh Doanh &copy; 2026. Thiết kế chuẩn hoá từ tài liệu ôn thi.</p>
+  </footer>
+
+  <script>
+    // COMPLETE QUIZ DATABASE
+    const rawQuestions = [
+      // CHƯƠNG 1
+      {
+        id: 1,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Một điều tra về ảnh hưởng của năng lực đổi mới tới kết quả kinh doanh của các doanh nghiệp, doanh nghiệp A được thực hiện khảo sát. Trong thống kê doanh nghiệp A được gọi là:",
+        options: [
+          "Phần tử",
+          "Quan sát",
+          "Biến",
+          "Dữ liệu"
+        ],
+        answer: 0,
+        explanation: "Trong thống kê, phần tử (element) là thực thể độc lập/đơn vị thu thập dữ liệu cụ thể (ở đây là doanh nghiệp A). Quan sát là tập hợp các số đo thu thập được cho một phần tử."
+      },
+      {
+        id: 2,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Khảo sát của cơ quan thống kê về mức sống cư dân của tỉnh X thu được các kết quả về một tập hợp các chỉ tiêu khảo sát trình bày trong một bảng thông tin. Trong thống kê bảng thông tin này được gọi là:",
+        options: [
+          "Dữ liệu",
+          "Tập/tệp dữ liệu",
+          "Cơ sở dữ liệu",
+          "Dữ liệu mức sống dân cư"
+        ],
+        answer: 1,
+        explanation: "Tất cả các dữ liệu được thu thập trong một nghiên cứu/khảo sát cụ thể được gọi chung là tập dữ liệu hay tệp dữ liệu (Data set)."
+      },
+      {
+        id: 3,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Trong điều tra về ảnh hưởng của năng lực đổi mới tới kết quả kinh doanh của doanh nghiệp. Nhà nghiên cứu thu thập thông tin về số bằng sáng chế, số giải pháp hữu ích, các kết quả hoạt động tài chính… những thông tin này được gọi là:",
+        options: [
+          "Phần tử",
+          "Biến",
+          "Các quan sát",
+          "Chỉ số thống kê"
+        ],
+        answer: 1,
+        explanation: "Biến (variable) là đặc trưng hoặc thuộc tính được quan tâm nghiên cứu và có thể thay đổi ở các phần tử khác nhau."
+      },
+      {
+        id: 4,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Điều tra các hộ gia đình của cơ quan thống kê phân loại các hộ gia đình theo nghề nghiệp như: Nông dân, tiểu thương, công chức/viên chức… Cơ quan thống kê đã sử dụng loại thang đo nào để phản ánh thông tin nghề nghiệp:",
+        options: [
+          "Định danh",
+          "Thứ bậc",
+          "Khoảng",
+          "Tỷ lệ"
+        ],
+        answer: 0,
+        explanation: "Nghề nghiệp là các nhãn tên gọi để phân loại, không có quan hệ thứ tự hơn kém, nên thuộc thang đo định danh (Nominal scale)."
+      },
+      {
+        id: 5,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Một doanh nghiệp thực hiện điều tra tiềm năng mở cửa hàng của mình thông qua thu nhập của các hộ gia đình tại một khu vực. Họ tiến hành phân loại thu nhập thành các nhóm: 1. Thu nhập thấp (dưới 10 tr/tháng); 2. Thu nhập trung bình (hơn 10 triệu đến 20 triệu/tháng) và 3. Thu nhập cao (trên 20 triệu/tháng). Họ đã sử dụng loại thang đo nào để phản ánh thu nhập:",
+        options: [
+          "Định danh",
+          "Thứ bậc",
+          "Khoảng",
+          "Tỷ lệ"
+        ],
+        answer: 1,
+        explanation: "Khi thu nhập được phân loại thành các nhóm có thứ bậc xếp hạng rõ ràng (Thấp < Trung bình < Cao), thang đo được sử dụng là thang đo thứ bậc (Ordinal scale)."
+      },
+      {
+        id: 6,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Sự khác biệt giữa thang đo định danh và thang đo thứ bậc là:",
+        options: [
+          "Thang đo định danh dùng để so sánh cao thấp, thang đo thứ bậc dùng để phân biệt",
+          "Thang đo thứ bậc cho biết mức độ hơn kém (thứ tự), trong khi thang đo định danh thì không",
+          "Thang đo định danh là thang đo định tính, thang đo thứ bậc là thang đo định lượng",
+          "Thang đo thứ bậc là thang đo định tính, thang đo định danh là thang đo định lượng"
+        ],
+        answer: 1,
+        explanation: "Cả hai đều là thang đo định tính, nhưng thang đo thứ bậc có thêm thuộc tính xếp hạng (cho biết thứ tự cao thấp, hơn kém) giữa các biểu hiện."
+      },
+      {
+        id: 7,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Một nhà hóa học phát triển một chỉ số đo lường nồng độ một loại hóa chất A ở dạng lỏng bằng số gr/ml của hóa chất A. Chỉ số này là dạng thang đo nào trong thống kê?",
+        options: [
+          "Định danh",
+          "Thứ bậc",
+          "Khoảng",
+          "Tỷ lệ"
+        ],
+        answer: 3,
+        explanation: "Nồng độ hóa chất (gr/ml) là đại lượng định lượng có điểm 0 tuyệt đối (0 gr/ml nghĩa là hoàn toàn không có chất đó) và so sánh được tỉ lệ gấp bao nhiêu lần, do đó thuộc thang đo tỷ lệ (Ratio scale)."
+      },
+      {
+        id: 8,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Một tổ chức tư vấn phát triển một chỉ số đánh giá mức độ thành công của các doanh nghiệp kinh doanh bằng thang điểm xếp hạng từ 1 đến 5 sao. Chỉ số này thuộc loại thang đo nào?",
+        options: [
+          "Định danh",
+          "Thứ bậc",
+          "Khoảng",
+          "Tỷ lệ"
+        ],
+        answer: 1,
+        explanation: "Chỉ số đánh giá/xếp hạng theo cấp bậc sao (1 sao < 2 sao < ... < 5 sao) có tính chất thứ tự rõ ràng, thuộc thang đo thứ bậc (Ordinal scale)."
+      },
+      {
+        id: 9,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Sự khác biệt cốt lõi giữa thang đo khoảng và thang đo tỷ lệ là:",
+        options: [
+          "Thang đo khoảng là thang đo định tính, thang đo tỷ lệ là thang đo định tính",
+          "Thang đo khoảng là thang đo định lượng, thang đo tỷ lệ là thang đo định tính",
+          "Thang đo khoảng có điểm 0 tùy ý (quy ước), trong khi thang đo tỷ lệ có điểm 0 tuyệt đối (thực sự vắng mặt đại lượng)",
+          "Thang đo khoảng không bao giờ có số âm, thang đo tỷ lệ thì có thể có số âm"
+        ],
+        answer: 2,
+        explanation: "Thang đo khoảng có điểm 0 tùy ý/quy ước (ví dụ 0°C không có nghĩa là không có nhiệt độ). Thang đo tỷ lệ có điểm 0 thực/tuyệt đối (0 kg là không có khối lượng) cho phép so sánh tỷ số gấp mấy lần."
+      },
+      {
+        id: 10,
+        chapter: 1,
+        chapterTitle: "Chương 1. Giới thiệu về thống kê",
+        question: "Nhận định nào dưới đây là nhận định KHÔNG đúng?",
+        options: [
+          "Dữ liệu định lượng có nhiều phương pháp thống kê được sử dụng hơn dữ liệu định tính",
+          "Dữ liệu sử dụng thang đo khoảng và tỷ lệ sử dụng được nhiều phương pháp thống kê hơn so với dữ liệu định danh và thứ bậc",
+          "Dữ liệu sử dụng thang đo định danh và thứ bậc hạn chế hơn trong việc sử dụng các phương pháp thống kê",
+          "Dữ liệu định tính sử dụng được nhiều phương pháp thống kê hơn dữ liệu định lượng"
+        ],
+        answer: 3,
+        explanation: "Phương án 4 là nhận định SAI. Dữ liệu định lượng áp dụng được hầu hết các công cụ thống kê nâng cao (tính trung bình, độ lệch chuẩn, hồi quy, tương quan...), trong khi dữ liệu định tính bị giới hạn hơn rất nhiều."
+      },
+
+      // CHƯƠNG 2
+      {
+        id: 11,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Bảng phân phối tần số là bảng tóm tắt các dữ liệu hiển thị … xuất hiện trong các phân nhóm:",
+        options: [
+          "Các phân số",
+          "Các tỷ lệ phần trăm",
+          "Các tỷ số tương đối",
+          "Các số lượng (số lần)"
+        ],
+        answer: 3,
+        explanation: "Tần số (Frequency) của một nhóm là số lượng phần tử hay số lần xuất hiện của các quan sát rơi vào nhóm đó."
+      },
+      {
+        id: 12,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Bảng thể hiện số được cộng dồn theo số lượng của các nhóm xuất hiện liền trước liên tiếp được gọi là:",
+        options: [
+          "Bảng phân phối tần suất tích lũy",
+          "Bảng phân phối tần số tích lũy",
+          "Bảng phân phối phần trăm tích lũy",
+          "Bảng phân phối tổng tần suất"
+        ],
+        answer: 1,
+        explanation: "Cộng dồn số lượng quan sát của các nhóm xuất hiện liền trước liên tiếp tạo nên bảng phân phối tần số tích lũy (Cumulative frequency distribution)."
+      },
+      {
+        id: 13,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Các nhóm không chồng lấn (non-overlapping classes) là các nhóm có đặc điểm:",
+        options: [
+          "Giá trị xuất hiện ở nhóm này đồng thời trùng với giá trị xuất hiện ở nhóm khác",
+          "Phần tử ở nhóm này đồng thời là phần tử thuộc nhóm khác",
+          "Giá trị ở nhóm này không đồng thời xuất hiện ở nhóm khác (loại trừ lẫn nhau)",
+          "Số lượng phần tử giữa các nhóm luôn bằng nhau"
+        ],
+        answer: 2,
+        explanation: "Các nhóm không chồng lấn nghĩa là các tổ được phân chia loại trừ lẫn nhau: Mỗi một quan sát chỉ thuộc về một và chỉ một tổ duy nhất."
+      },
+      {
+        id: 14,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Bảng thể hiện các tỷ số tương đối của số lần xuất hiện trong nhóm với tổng số lần xuất hiện của tất cả các nhóm gọi là:",
+        options: [
+          "Bảng tần suất",
+          "Bảng tần số",
+          "Bảng tần suất phần trăm",
+          "Bảng tần suất phần trăm tích lũy"
+        ],
+        answer: 0,
+        explanation: "Tần suất (Relative Frequency) = Tần số của nhóm / Tổng số quan sát. Đây chính là tỷ số tương đối của số lần xuất hiện."
+      },
+      {
+        id: 15,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Tần suất phần trăm của các nhóm được tính bằng cách:",
+        options: [
+          "Nhân tần số của các nhóm với 100",
+          "Chia tần số của các nhóm với 100",
+          "Nhân tần suất của các nhóm với 100",
+          "Chia tần suất của các nhóm với 100"
+        ],
+        answer: 2,
+        explanation: "Tần suất phần trăm (Percent frequency) = Tần suất × 100%."
+      },
+      {
+        id: 16,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Phân phối của tần suất phần trăm tích lũy cho thấy:",
+        options: [
+          "Tỷ lệ % tích lũy bằng với tỷ lệ cộng dồn của các nhóm liên tiếp cho đến giới hạn trên của nhóm đó",
+          "Tỷ lệ % tích luỹ nhỏ hơn giới hạn dưới của mỗi nhóm trong bảng",
+          "Tỷ lệ % tích lũy lớn hơn tỷ lệ cộng dồn của các nhóm liên tiếp",
+          "Tỷ lệ % tích lũy nhỏ hơn tỷ lệ cộng dồn của các nhóm liên tiếp"
+        ],
+        answer: 0,
+        explanation: "Phân phối phần trăm tích lũy cho biết tỷ lệ % các phần tử có giá trị nhỏ hơn hoặc bằng giới hạn trên của nhóm, chính bằng tổng tích lũy tỷ lệ % của các nhóm trước."
+      },
+      {
+        id: 17,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Với các dữ liệu định lượng, dạng biểu đồ nào dưới đây thường được sử dụng phổ biến nhất để mô tả nó?",
+        options: [
+          "Biểu đồ thanh (bar chart)",
+          "Biểu đồ hình tròn (pie chart)",
+          "Biểu đồ phân phối cột liền kề (histogram)",
+          "Biểu đồ mạng nhện"
+        ],
+        answer: 2,
+        explanation: "Biểu đồ phân phối tần số (Histogram) là biểu đồ tiêu chuẩn được thiết kế đặc thù cho dữ liệu định lượng liên tục/rời rạc theo tổ."
+      },
+      {
+        id: 18,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Dạng bảng nào phù hợp để mô tả mối quan hệ giữa hai biến đồng thời?",
+        options: [
+          "Bảng tần suất",
+          "Bảng tần số",
+          "Bảng tần suất phần trăm",
+          "Bảng chéo (Crosstabulation)"
+        ],
+        answer: 3,
+        explanation: "Bảng chéo (Crosstabulation hay Contingency Table) là bảng 2 chiều dùng để tổng hợp và xem xét mối liên hệ giữa hai biến cùng lúc."
+      },
+      {
+        id: 19,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Biểu đồ phân tán (scatter diagram) thường được sử dụng để mô tả hoặc chẩn đoán về điều gì sau đây?",
+        options: [
+          "Mối quan hệ về mặt dữ liệu giữa hai biến định tính",
+          "Mối quan hệ về mặt dữ liệu của một biến định tính và một biến định lượng",
+          "Mối quan hệ về mặt dữ liệu của hai biến định lượng",
+          "Một xu hướng tuyến tính dương giữa hai biến bất kỳ"
+        ],
+        answer: 2,
+        explanation: "Biểu đồ phân tán (Scatter plot) vẽ các cặp điểm (x, y) để khảo sát trực quan mối quan hệ giữa 2 biến định lượng."
+      },
+      {
+        id: 20,
+        chapter: 2,
+        chapterTitle: "Chương 2. Thống kê mô tả: Trình bày bảng và biểu đồ",
+        question: "Đâu là bất lợi khi sử dụng biểu đồ hình tròn (pie chart) để mô tả dữ liệu?",
+        options: [
+          "Dễ dàng nhận biết được sự khác biệt theo tần số, tần suất hoặc tỷ lệ theo nhóm",
+          "Khó nhận biết sự khác biệt hoặc diễn giải dữ liệu khi số nhóm được phân chia quá nhiều",
+          "Thực hiện đơn giản",
+          "Dễ dàng xem được hơn so với biểu diễn dữ liệu ở dạng bảng"
+        ],
+        answer: 1,
+        explanation: "Khi có quá nhiều nhóm, biểu đồ tròn bị chia thành nhiều lát cắt nhỏ và hẹp, mắt người rất khó phân biệt sự chênh lệch về góc và diện tích."
+      },
+
+      // CHƯƠNG 3
+      {
+        id: 21,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Một tập dữ liệu ổn định (các giá trị không khác biệt nhau quá nhiều), sự xuất hiện của một quan sát bất thường (giá trị cao hơn/thấp hơn rất nhiều) khi đó giá trị của tham số nào thay đổi nhiều nhất?",
+        options: [
+          "Trung bình",
+          "Trung vị",
+          "Mode",
+          "Khoảng biến thiên"
+        ],
+        answer: 3,
+        explanation: "Khoảng biến thiên R = Max - Min. Sự xuất hiện của giá trị ngoại lai cực lớn hoặc cực nhỏ sẽ làm biến đổi Max hoặc Min ngay lập tức bằng toàn bộ độ lệch đó, làm R tăng vọt nhiều nhất."
+      },
+      {
+        id: 22,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Với hai mẫu n1 và n2 có giá trị trung bình giống nhau thì:",
+        options: [
+          "Độ lệch chuẩn của chúng cũng bằng nhau",
+          "Trung vị của chúng cũng bằng nhau",
+          "Mode của chúng cũng bằng nhau",
+          "Các tham số đo lường vị trí và độ phân tán khác không nhất thiết phải giống nhau"
+        ],
+        answer: 3,
+        explanation: "Hai mẫu có cùng giá trị trung bình nhưng có thể có hình dạng phân phối, độ biến thiên (độ lệch chuẩn), trung vị và mode hoàn toàn khác biệt."
+      },
+      {
+        id: 23,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Nhận định nào dưới đây là đúng về giá trị trung bình của một mẫu?",
+        options: [
+          "Trung bình có thể nhận bất kỳ giá trị nào trong khoảng dao động giữa giá trị nhỏ nhất và lớn nhất của mẫu",
+          "Trung bình mẫu luôn nhỏ hơn trung bình tổng thể mà nó được lấy ra",
+          "Trung bình không bao giờ bằng không (0)",
+          "Giá trị trung bình không thể âm"
+        ],
+        answer: 0,
+        explanation: "Giá trị trung bình luôn luôn bị chặn bởi giá trị nhỏ nhất và lớn nhất của mẫu: Min ≤ Xtb ≤ Max."
+      },
+      {
+        id: 24,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Tham số nào phản ánh xu hướng trung tâm của dữ liệu?",
+        options: [
+          "Độ lệch chuẩn",
+          "Phương sai",
+          "Trung bình",
+          "Khoảng biến thiên"
+        ],
+        answer: 2,
+        explanation: "Trung bình (Mean), Trung vị (Median), và Mode là 3 đại lượng tiêu biểu phản ánh xu hướng trung tâm của tập dữ liệu."
+      },
+      {
+        id: 25,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Giá trị trung vị của một mẫu thì luôn luôn bằng:",
+        options: [
+          "Trung bình của khoảng biến thiên",
+          "Tứ phân vị thứ hai (phân vị thứ 50)",
+          "Trung bình của tứ phân vị thứ nhất (Q1) và tứ phân vị thứ ba (Q3)",
+          "Căn bậc hai của phương sai mẫu"
+        ],
+        answer: 1,
+        explanation: "Trung vị (Median) chính là điểm chia dữ liệu thành 2 nửa bằng nhau, tương ứng với Tứ phân vị thứ hai (Q2) và Bách phân vị thứ 50 (P50)."
+      },
+      {
+        id: 26,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Một mẫu 169 phần tử được lấy ra từ một tổng thể, phương sai của mẫu tính được bằng 144. Độ lệch chuẩn của mẫu sẽ là:",
+        options: [
+          "13",
+          "31",
+          "12",
+          "21"
+        ],
+        answer: 2,
+        explanation: "Độ lệch chuẩn s = √(phương sai) = √144 = 12."
+      },
+      {
+        id: 27,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Tham số thống kê nào được xem là “tốt nhất” và phổ biến nhất để đánh giá sự khác biệt (phân tán) trong dữ liệu?",
+        options: [
+          "Khoảng biến thiên",
+          "Khoảng trải giữa",
+          "Mode",
+          "Độ lệch chuẩn"
+        ],
+        answer: 3,
+        explanation: "Độ lệch chuẩn sử dụng toàn bộ thông tin của mọi quan sát trong mẫu, có cùng đơn vị tính với dữ liệu gốc nên là thước đo độ phân tán tối ưu nhất."
+      },
+      {
+        id: 28,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Một Trường đại học X đang lo lắng về mức độ đồng đều của sinh viên nhập học theo học lực mặc dù điểm sàn xét tuyển là giống nhau. Theo bạn, tham số thống kê nào thích hợp để đánh giá mức độ đồng đều/hay không đồng đều này?",
+        options: [
+          "Trung bình điểm trúng tuyển đầu vào của các ngành",
+          "Trung vị điểm trúng tuyển đầu vào của các ngành",
+          "Độ lệch chuẩn điểm trúng tuyển của các ngành",
+          "Mode điểm trúng tuyển của các ngành"
+        ],
+        answer: 2,
+        explanation: "Mức độ đồng đều phản ánh sự phân tán quanh điểm trung bình. Độ lệch chuẩn càng nhỏ thì học lực sinh viên càng đồng đều."
+      },
+      {
+        id: 29,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Trường đại học X thu thập điểm số của một mẫu 169 sinh viên: Trung bình Xtb = 7.0, R = 5.2, Mode = 7.3, Phương sai S² = 4.41. Khi đó hệ số biến thiên (CV) của nó bằng bao nhiêu?",
+        options: [
+          "22.1%",
+          "2.21%",
+          "30%",
+          "3%"
+        ],
+        answer: 2,
+        explanation: "Độ lệch chuẩn S = √4.41 = 2.1. Hệ số biến thiên CV = (S / Xtb) × 100% = (2.1 / 7.0) × 100% = 30%."
+      },
+      {
+        id: 30,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Một mẫu với 196 quan sát, người ta tính được phương sai của một chỉ tiêu quan tâm là 144 và trung bình là 121, khi đó độ lệch chuẩn của mẫu bằng bao nhiêu?",
+        options: [
+          "14",
+          "13",
+          "12",
+          "11"
+        ],
+        answer: 2,
+        explanation: "Độ lệch chuẩn s = √(phương sai) = √144 = 12 (lưu ý không bị đánh lừa bởi n = 196 hay Xtb = 121)."
+      },
+      {
+        id: 31,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Một doanh nghiệp sản xuất đang gặp tình trạng lỗi sản phẩm tăng cao. Muốn đo lường mức độ ổn định của dây chuyền sản xuất qua các tham số thống kê thì tham số nào phù hợp nhất?",
+        options: [
+          "Trung bình",
+          "Trung vị",
+          "Mode",
+          "Độ lệch chuẩn"
+        ],
+        answer: 3,
+        explanation: "Mức độ ổn định được đo bằng mức độ phân tán (biến động) của chỉ tiêu kỹ thuật. Do đó độ lệch chuẩn là chỉ số chuẩn xác nhất."
+      },
+      {
+        id: 32,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Tham số nào dưới đây sử dụng để đánh giá mối quan hệ tuyến tính giữa hai biến định lượng?",
+        options: [
+          "Phương sai",
+          "Hiệp phương sai",
+          "Độ lệch chuẩn",
+          "Hệ số biến thiên"
+        ],
+        answer: 1,
+        explanation: "Hiệp phương sai (Covariance) đo lường chiều hướng mối quan hệ tuyến tính giữa hai biến số định lượng."
+      },
+      {
+        id: 33,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Trong một nghiên cứu người ta tính được hiệp phương sai giữa điểm thi cuối kỳ và thời gian tự học tính bằng giờ của sinh viên là một số dương. Điều này có nghĩa là:",
+        options: [
+          "Phương sai của điểm thi là một số dương",
+          "Phương sai của thời gian tự học là số dương",
+          "Độ lệch chuẩn của điểm thi nhỏ hơn độ lệch chuẩn của thời gian tự học",
+          "Điểm thi và thời gian tự học có quan hệ cùng chiều"
+        ],
+        answer: 3,
+        explanation: "Hiệp phương sai dương (> 0) đồng nghĩa hai biến có mối quan hệ đồng biến (cùng chiều): thời gian tự học càng nhiều thì điểm thi càng cao."
+      },
+      {
+        id: 34,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Nhận định nào dưới đây về giá trị của phương sai là đúng?",
+        options: [
+          "Phương sai luôn lớn hơn giá trị của độ lệch chuẩn",
+          "Phương sai luôn nhỏ hơn giá trị của độ lệch chuẩn",
+          "Phương sai là giá trị âm khi giá trị trung bình là âm",
+          "Phương sai có thể lớn hơn, nhỏ hơn hay bằng giá trị của độ lệch chuẩn"
+        ],
+        answer: 3,
+        explanation: "Vì phương sai s² = s², nếu s > 1 thì s² > s; nếu s = 1 thì s² = s; nếu 0 < s < 1 thì s² < s. Do đó phương sai có thể lớn hơn, nhỏ hơn hoặc bằng độ lệch chuẩn."
+      },
+      {
+        id: 35,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Trong một khảo sát tìm hiểu mối quan hệ giữa biến x và biến y người ta tính được hiệp phương sai (hoặc hệ số tương quan r) = 0. Kết quả này cho phép phán đoán điều gì?",
+        options: [
+          "x tăng thì y giảm",
+          "x tăng thì y tăng",
+          "x và y chắc chắn không tồn tại bất kỳ mối quan hệ nào",
+          "Không chắc chắn x và y không có quan hệ nào với nhau (vẫn có thể có quan hệ phi tuyến)"
+        ],
+        answer: 3,
+        explanation: "Hệ số tương quan hoặc hiệp phương sai bằng 0 chỉ có nghĩa là KHÔNG CÓ QUAN HỆ TUYẾN TÍNH, nhưng giữa x và y vẫn có thể tồn tại mối quan hệ phi tuyến mạnh mẽ (như parabol y = x²)."
+      },
+      {
+        id: 36,
+        chapter: 3,
+        chapterTitle: "Chương 3. Thống kê mô tả: Các đại lượng số",
+        question: "Hệ số tương quan (r) của hai biến có đặc điểm như thế nào?",
+        options: [
+          "Là một số luôn dương",
+          "Là một số luôn âm",
+          "Là một số không lớn hơn 100",
+          "Là một số không lớn hơn 1 (nằm trong khoảng [-1, 1])"
+        ],
+        answer: 3,
+        explanation: "Hệ số tương quan Pearson r luôn thỏa mãn -1 ≤ r ≤ 1, do đó r không bao giờ lớn hơn 1."
+      },
+
+      // CHƯƠNG 4
+      {
+        id: 37,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Một mô tả về kết quả của một sự kiện ở dạng các con số mà các con số đó không chắc chắn xác định được trước giá trị cụ thể được gọi là:",
+        options: [
+          "Biến ngẫu nhiên",
+          "Hàm phân phối xác suất",
+          "Phương sai",
+          "Tham số thống kê mô tả"
+        ],
+        answer: 0,
+        explanation: "Biến ngẫu nhiên (Random Variable) là một mô tả bằng số về kết quả của một thí nghiệm ngẫu nhiên."
+      },
+      {
+        id: 38,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Một biến ngẫu nhiên được mô tả nhận những giá trị nguyên đếm được được gọi là:",
+        options: [
+          "Biến ngẫu nhiên liên tục",
+          "Biến ngẫu nhiên rời rạc",
+          "Biến ngẫu nhiên định lượng",
+          "Biến ngẫu nhiên định tính"
+        ],
+        answer: 1,
+        explanation: "Biến ngẫu nhiên rời rạc (Discrete Random Variable) chỉ nhận một tập hợp hữu hạn hoặc đếm được các giá trị nguyên."
+      },
+      {
+        id: 39,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Biến ngẫu nhiên được mô tả nhận bất kỳ giá trị nào trong một khoảng hay nhiều khoảng giá trị nhất định được gọi là:",
+        options: [
+          "Biến ngẫu nhiên rời rạc",
+          "Biến ngẫu nhiên định tính",
+          "Biến ngẫu nhiên định lượng",
+          "Biến ngẫu nhiên liên tục"
+        ],
+        answer: 3,
+        explanation: "Biến ngẫu nhiên liên tục (Continuous Random Variable) có thể nhận bất kỳ giá trị số thực nào trong một khoảng hoặc đoạn số."
+      },
+      {
+        id: 40,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Bảng, biểu đồ hay phương trình cung cấp thông tin về xác suất xảy ra tương ứng với các giá trị của một biến ngẫu nhiên rời rạc x gọi là:",
+        options: [
+          "Hàm mật độ phân phối xác suất",
+          "Hàm phân phối xác suất tích lũy",
+          "Hàm phân phối xác suất",
+          "Hàm phân phối nhị thức tích lũy"
+        ],
+        answer: 2,
+        explanation: "Đối với biến rời rạc, bảng/phương trình mô tả xác suất P(X = x) được gọi là hàm phân phối xác suất (Probability distribution function)."
+      },
+      {
+        id: 41,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Dạng hàm thể hiện thông tin cho biết xác suất xảy ra trong một khoảng nhất định của một biến ngẫu nhiên liên tục gọi là:",
+        options: [
+          "Hàm mật độ phân phối xác suất",
+          "Hàm phân phối xác suất tích lũy",
+          "Hàm phân phối xác suất",
+          "Hàm phân phối chuẩn hóa"
+        ],
+        answer: 0,
+        explanation: "Hàm mật độ xác suất f(x) (Probability Density Function - PDF) dùng cho biến liên tục, diện tích dưới đồ thị f(x) thể hiện xác suất trên khoảng."
+      },
+      {
+        id: 42,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Một dây chuyền sản xuất hoạt động 20 giờ mỗi ngày và đều đặn mỗi giờ sản xuất được 100 sản phẩm. Để tính tỷ lệ hoặc số lượng sản phẩm trong một khoảng thời gian x giờ cần sử dụng dạng hàm phân phối nào?",
+        options: [
+          "Phân phối đều",
+          "Phân phối nhị thức",
+          "Phân phối chuẩn",
+          "Phân phối mũ"
+        ],
+        answer: 0,
+        explanation: "Biến ngẫu nhiên có xác suất xuất hiện hoàn toàn đồng đều trên một khoảng số gọi là phân phối đều (Uniform probability distribution)."
+      },
+      {
+        id: 43,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Tỷ lệ khách hàng không trả nợ được là 1% và độc lập giữa các khách hàng. Giám đốc muốn biết xác suất có đúng 2 trong 10 khách hàng vay không trả được nợ. Cần dùng hàm phân phối xác suất nào?",
+        options: [
+          "Phân phối đều",
+          "Phân phối nhị thức",
+          "Phân phối Poisson",
+          "Phân phối chuẩn"
+        ],
+        answer: 1,
+        explanation: "Thí nghiệm gồm n = 10 phép thử độc lập, mỗi phép thử có 2 kết quả (vỡ nợ hoặc không) với xác suất p = 0.01 không đổi -> Phân phối nhị thức (Binomial distribution)."
+      },
+      {
+        id: 44,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Quan sát cho thấy số người vi phạm giao thông trung bình trong giờ hành chính là 5 người/giờ, độc lập giữa các giờ. Để tính xác suất có 3 vi phạm trong một giờ nào đó thì cần sử dụng hàm xác suất nào?",
+        options: [
+          "Phân phối đều",
+          "Phân phối nhị thức",
+          "Phân phối Poisson",
+          "Phân phối siêu bội"
+        ],
+        answer: 2,
+        explanation: "Xác định số lần xuất hiện của biến cố trong một khoảng thời gian liên tục với tần suất trung bình λ = 5/giờ tuân theo quy luật phân phối Poisson."
+      },
+      {
+        id: 45,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Dạng phân phối có xác suất xuất hiện tăng dần từ nhỏ đến trung bình rồi giảm dần ở dạng đối xứng hình chuông quanh giá trị trung tâm là đặc trưng của:",
+        options: [
+          "Phân phối đều",
+          "Phân phối chuẩn",
+          "Phân phối mũ",
+          "Phân phối nhị thức"
+        ],
+        answer: 1,
+        explanation: "Đồ thị hình chuông đối xứng đặc trưng là hình dáng của phân phối chuẩn (Normal distribution)."
+      },
+      {
+        id: 46,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Thời gian trung bình giữa các cuộc gọi đến tổng đài ổn định ở mức 2 phút. Dạng hàm phân phối xác suất nào phù hợp nhất để mô tả khoảng thời gian giữa các cuộc gọi?",
+        options: [
+          "Phân phối đều",
+          "Phân phối chuẩn",
+          "Phân phối mũ",
+          "Phân phối nhị thức"
+        ],
+        answer: 2,
+        explanation: "Khoảng thời gian hoặc độ dài giữa các biến cố trong một dòng sự kiện Poisson tuân theo phân phối mũ (Exponential distribution)."
+      },
+      {
+        id: 47,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Đâu KHÔNG phải là đặc điểm của phân phối chuẩn của các biến ngẫu nhiên liên tục?",
+        options: [
+          "Trung bình, độ lệch chuẩn và Mode bằng nhau",
+          "Giá trị trung bình có thể nhận bất kỳ giá trị thực nào",
+          "Độ lệch chuẩn của một phân phối chuẩn tổng quát bằng 1",
+          "Đường cong phân phối chuẩn có tính đối xứng"
+        ],
+        answer: 0,
+        explanation: "Trong phân phối chuẩn: Mean = Median = Mode, chứ KHÔNG PHẢI bằng độ lệch chuẩn. Do đó mệnh đề 'Trung bình, độ lệch chuẩn và Mode bằng nhau' chắc chắn là sai."
+      },
+      {
+        id: 48,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Điểm thi trung bình là 5.5, độ lệch chuẩn là 1.5 điểm, giả sử điểm thi có phân phối chuẩn. Có bao nhiêu % số sinh viên có điểm dưới 4 (biết z = -1)?",
+        options: [
+          "11.51%",
+          "13.57%",
+          "15.87%",
+          "18.41%"
+        ],
+        answer: 2,
+        explanation: "Giá trị chuẩn hóa z = (4 - 5.5) / 1.5 = -1. Tra bảng chuẩn Z: P(Z < -1) = 0.1587, tức là 15.87%."
+      },
+      {
+        id: 49,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Tuổi thọ trung bình của dụng cụ là 50.000 giờ, độ lệch chuẩn 5.000 giờ và có phân phối chuẩn. Doanh nghiệp muốn không quá 0.13% số sản phẩm phải bảo hành (ứng với z = -3). Ngưỡng thời gian bảo hành là:",
+        options: [
+          "Dùng không quá 45.000 giờ",
+          "Dùng không quá 40.000 giờ",
+          "Dùng không quá 35.000 giờ",
+          "Dùng không quá 30.000 giờ"
+        ],
+        answer: 2,
+        explanation: "X = μ + z × σ = 50.000 + (-3) × 5.000 = 35.000 giờ."
+      },
+      {
+        id: 50,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Trường quy định chỉ có 0.62% sinh viên có điểm cao nhất nhận học bổng (ứng với z = 2.5). Điểm trung bình μ = 5.5, độ lệch chuẩn σ = 1.4, phân phối chuẩn. Mức điểm tối thiểu trao học bổng là:",
+        options: [
+          "Tối thiểu là 8.5 điểm",
+          "Tối thiểu là 9.0 điểm",
+          "Tối thiểu là 9.25 điểm",
+          "Tối thiểu là 9.5 điểm"
+        ],
+        answer: 1,
+        explanation: "X = μ + z × σ = 5.5 + 2.5 × 1.4 = 5.5 + 3.5 = 9.0 điểm."
+      },
+      {
+        id: 51,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Điểm trung bình của nhóm sinh viên là 2.5 điểm, độ lệch chuẩn 0.4 điểm, phân phối chuẩn. Xác suất qua môn của sinh viên bằng bao nhiêu nếu cần tối thiểu 3.5 điểm?",
+        options: [
+          "0.35%",
+          "0.47%",
+          "0.62%",
+          "0.82%"
+        ],
+        answer: 2,
+        explanation: "z = (3.5 - 2.5) / 0.4 = 2.5. P(X ≥ 3.5) = P(Z ≥ 2.5) = 1 - P(Z < 2.5) = 1 - 0.9938 = 0.0062 = 0.62%."
+      },
+      {
+        id: 52,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Thu nhập trung bình là 10.000 USD, độ lệch chuẩn 1.500 USD, phân phối chuẩn. Hộ có thu nhập dưới 6.850 USD được trợ cấp (biết z = -2.1). Tỷ lệ hộ được trợ cấp là:",
+        options: [
+          "1.79%",
+          "2.28%",
+          "2.87%",
+          "3.59%"
+        ],
+        answer: 0,
+        explanation: "z = (6.850 - 10.000) / 1.500 = -2.1. Tra bảng chuẩn Z: P(Z < -2.1) = 0.0179 = 1.79%."
+      },
+      {
+        id: 53,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Dây chuyền đóng gói có trọng lượng trung bình 150 gr, độ lệch chuẩn 5 gr, phân phối chuẩn. Tỷ lệ số gói đóng thừa từ 5 gr đến 7.5 gr (từ 155 đến 157.5 gr, ứng với z = 1.0 đến z = 1.5) là:",
+        options: [
+          "12.19%",
+          "11.19%",
+          "10.19%",
+          "9.19%"
+        ],
+        answer: 3,
+        explanation: "z1 = (155-150)/5 = 1.0 -> P(Z < 1.0) = 0.8413; z2 = (157.5-150)/5 = 1.5 -> P(Z < 1.5) = 0.9332. Tỷ lệ = 0.9332 - 0.8413 = 0.0919 = 9.19%."
+      },
+      {
+        id: 54,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Thành phố đánh thuế vào 5% dân số thu nhập cao nhất (ứng với z = 1.645). Thu nhập trung bình 20.000 USD, độ lệch chuẩn 3.500 USD, phân phối chuẩn. Mức áp thuế thu nhập là:",
+        options: [
+          "23.500 đô la",
+          "25.757,5 đô la",
+          "27.000 đô la",
+          "28.750 đô la"
+        ],
+        answer: 1,
+        explanation: "X = 20.000 + 1.645 × 3.500 = 20.000 + 5.757,5 = 25.757,5 USD."
+      },
+      {
+        id: 55,
+        chapter: 4,
+        chapterTitle: "Chương 4. Các hàm phân phối xác suất",
+        question: "Sản phẩm đạt chuẩn có khối lượng từ 497 gr đến 503 gr (μ = 500 gr). Trước điều chỉnh σ = 2 gr; sau điều chỉnh giảm σ xuống 1 gr. Tỷ lệ phế phẩm trước và sau điều chỉnh là:",
+        options: [
+          "8.92% và 0.38%",
+          "8.92% và 0.26%",
+          "13.36% và 0.38%",
+          "13.36% và 0.26%"
+        ],
+        answer: 3,
+        explanation: "Trước điều chỉnh: z = ±(503-500)/2 = ±1.5 -> Phế phẩm = 2 × 0.0668 = 13.36%. Sau điều chỉnh: z = ±(503-500)/1 = ±3.0 -> Phế phẩm = 2 × 0.00135 = 0.27% (xấp xỉ 0.26%)."
+      },
+
+      // CHƯƠNG 6
+      {
+        id: 56,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Trong ước lượng khoảng khi cỡ mẫu n tăng lên thì khoảng ước lượng sẽ:",
+        options: [
+          "Hẹp hơn",
+          "Rộng hơn",
+          "Giá trị trung bình thay đổi nhưng khoảng tin cậy không thay đổi",
+          "Giá trị chuẩn hóa tiến gần đến 1.96"
+        ],
+        answer: 0,
+        explanation: "Sai số biên E = z × (σ / √n). Khi cỡ mẫu n tăng, sai số chuẩn giảm dẫn tới sai số biên E giảm, làm khoảng ước lượng hẹp lại (chính xác hơn)."
+      },
+      {
+        id: 57,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Khi nhà nghiên cứu sử dụng độ lệch chuẩn mẫu s thay thế trong công thức tính ước lượng khoảng tin cậy 95% của giá trị trung bình với mẫu chỉ có n = 27 quan sát (n < 30). Khi đó sai số biên được tính dựa trên:",
+        options: [
+          "Phân phối chuẩn",
+          "Phân phối chuẩn hóa Z",
+          "Phân phối Student (t)",
+          "Phân phối mũ"
+        ],
+        answer: 2,
+        explanation: "Khi cỡ mẫu nhỏ (n < 30) và chưa biết độ lệch chuẩn tổng thể σ (phải dùng s thay thế), ta bắt buộc phải sử dụng phân phối Student (t) với df = n - 1."
+      },
+      {
+        id: 58,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Từ tổng thể có phương sai σ² = 484, cỡ mẫu n = 256. Với mức ý nghĩa α = 5% (độ tin cậy 95%), sai số biên của ước lượng khoảng là bao nhiêu?",
+        options: [
+          "16",
+          "1.375",
+          "2.695",
+          "22"
+        ],
+        answer: 2,
+        explanation: "σ = √484 = 22. Sai số chuẩn = 22 / √256 = 22 / 16 = 1.375. Ứng với độ tin cậy 95% có z = 1.96. Sai số biên E = 1.96 × 1.375 = 2.695."
+      },
+      {
+        id: 59,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Tổng thể có độ lệch chuẩn σ = 25, cỡ mẫu ngẫu nhiên n = 144, trung bình mẫu là 225. Với hệ số tin cậy 95%, tính sai số biên của trung bình tổng thể:",
+        options: [
+          "4.083",
+          "3.27",
+          "0.94",
+          "0.68"
+        ],
+        answer: 0,
+        explanation: "Sai số biên E = z_(0.025) × (σ / √n) = 1.96 × (25 / √144) = 1.96 × (25 / 12) = 1.96 × 2.0833 = 4.083."
+      },
+      {
+        id: 60,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Để xác định khoảng tin cậy cho giá trị trung bình tổng thể chưa biết σ, lấy mẫu n = 29 phần tử, Xtb = 49. Để xác định thống kê t ước lượng khoảng tin cậy 95% cần bao nhiêu bậc tự do?",
+        options: [
+          "48",
+          "38",
+          "28",
+          "18"
+        ],
+        answer: 2,
+        explanation: "Số bậc tự do df = n - 1 = 29 - 1 = 28."
+      },
+      {
+        id: 61,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Phân phối t khi có số bậc tự do tăng lên thì sự khác biệt giữa phân phối t và phân phối chuẩn hóa Z sẽ:",
+        options: [
+          "Khác biệt tăng lên",
+          "Khác biệt giảm đi",
+          "Giữ nguyên",
+          "Thay đổi tùy thuộc vào từng bộ dữ liệu khác nhau"
+        ],
+        answer: 1,
+        explanation: "Khi bậc tự do df tiến ra vô cùng (df -> ∞), phân phối t tiệm cận và trùng với phân phối chuẩn hóa Z, do đó sự khác biệt giảm đi."
+      },
+      {
+        id: 62,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Một ước tính về một tham số cung cấp một khoảng giá trị được cho là chứa giá trị đó với một mức xác suất nhất định (ví dụ 90%, 95%) được gọi là:",
+        options: [
+          "Độ tin cậy",
+          "Khoảng tin cậy",
+          "Mức ý nghĩa",
+          "Sai số biên"
+        ],
+        answer: 1,
+        explanation: "Khoảng tin cậy (Confidence Interval) là khoảng giá trị được ước lượng từ mẫu mà ta tin tưởng với một xác suất nhất định rằng tham số tổng thể sẽ rơi vào đó."
+      },
+      {
+        id: 63,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Giá trị được thêm vào hoặc bớt đi để phát triển một khoảng giá trị cho ước lượng khoảng của các tham số thống kê của tổng thể được gọi là:",
+        options: [
+          "Độ tin cậy",
+          "Khoảng tin cậy",
+          "Mức ý nghĩa",
+          "Sai số biên"
+        ],
+        answer: 3,
+        explanation: "Khoảng tin cậy = Điểm ước lượng ± Sai số biên (Margin of Error). Giá trị cộng thêm hoặc trừ bớt đi chính là sai số biên."
+      },
+      {
+        id: 64,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Phát biểu nào sau đây đúng khi thiết lập một ước lượng khoảng cho trung bình tổng thể khi độ lệch chuẩn tổng thể (σ) không biết?",
+        options: [
+          "Không xác định được khoảng tin cậy 95%",
+          "Sử dụng thay thế độ lệch chuẩn bằng khoảng biến thiên",
+          "Sử dụng độ lệch chuẩn mẫu s",
+          "Sử dụng độ lệch chuẩn chuẩn hóa của mẫu khảo sát được"
+        ],
+        answer: 2,
+        explanation: "Khi chưa biết độ lệch chuẩn tổng thể σ, ta sử dụng độ lệch chuẩn mẫu s để thay thế trong công thức tính sai số tiêu chuẩn."
+      },
+      {
+        id: 65,
+        chapter: 6,
+        chapterTitle: "Chương 6. Ước lượng khoảng",
+        question: "Phát biểu nào sau đây đúng khi ước lượng khoảng giá trị trung bình tổng thể trong trường hợp không biết phân phối của tổng thể gốc và cũng không biết σ, với mẫu nhỏ n = 15 phần tử?",
+        options: [
+          "Sử dụng phân phối chuẩn để ước lượng",
+          "Sử dụng phân phối t với 14 bậc tự do để ước lượng",
+          "Sử dụng phân phối t với 16 bậc tự do để ước lượng",
+          "Cỡ mẫu phải tăng lên (n ≥ 30) để ước lượng"
+        ],
+        answer: 3,
+        explanation: "Khi tổng thể gốc không có phân phối chuẩn và cỡ mẫu nhỏ n = 15 < 30, ta không thể sử dụng phân phối t một cách chuẩn xác mà bắt buộc phải tăng cỡ mẫu lên (n ≥ 30) để thỏa mãn Định lý giới hạn trung tâm (CLT)."
+      }
+    ];
+
+    // STATE MANAGEMENT
+    let currentMode = 'practice'; // 'practice' | 'exam' | 'study'
+    let currentChapter = 'all';
+    let filteredQuestions = [...rawQuestions];
+    let currentIndex = 0;
+    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let examSubmitted = false;
+    let timerInterval = null;
+    let timeLeft = 45 * 60; // 45 minutes
+    let soundEnabled = true;
+
+    // DOM ELEMENTS
+    const qChapterTag = document.getElementById('qChapterTag');
+    const qCounter = document.getElementById('qCounter');
+    const qTitle = document.getElementById('qTitle');
+    const qOptions = document.getElementById('qOptions');
+    const qExplanation = document.getElementById('qExplanation');
+    const qExplanationText = document.getElementById('qExplanationText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartFilterBtn = document.getElementById('restartFilterBtn');
+    const progressBar = document.getElementById('progressBar');
+    const statCorrect = document.getElementById('statCorrect');
+    const statWrong = document.getElementById('statWrong');
+    const statUnanswered = document.getElementById('statUnanswered');
+    const questionGrid = document.getElementById('questionGrid');
+    const timerBadge = document.getElementById('timerBadge');
+    const timerText = document.getElementById('timerText');
+    const submitExamBtn = document.getElementById('submitExamBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const questionCard = document.getElementById('questionCard');
+    const resultCard = document.getElementById('resultCard');
+    const interactiveQuizView = document.getElementById('interactiveQuizView');
+    const studyListView = document.getElementById('studyListView');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const modeTabs = document.querySelectorAll('.mode-tab');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    // Audio SFX Synthesis
+    function playBeep(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08); // A5
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.3);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(160, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        }
+      } catch (e) {}
+    }
+
+    // INITIALIZATION
+    function init() {
+      setupEventListeners();
+      filterQuestions();
+      renderStudyList();
+    }
+
+    function setupEventListeners() {
+      // Theme toggle
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeToggleBtn.textContent = isDark ? '🌓' : '☀️';
+      });
+
+      // Sound toggle
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      });
+
+      // Print
+      printBtn.addEventListener('click', () => {
+        switchMode('study');
+        setTimeout(() => window.print(), 200);
+      });
+
+      // Mode switching
+      modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          switchMode(tab.getAttribute('data-mode'));
+        });
+      });
+
+      // Chapter Filtering
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentChapter = btn.getAttribute('data-chapter');
+          filterQuestions();
+        });
+      });
+
+      // Navigation
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderCurrentQuestion();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < filteredQuestions.length - 1) {
+          currentIndex++;
+          renderCurrentQuestion();
+        } else if (currentMode === 'exam') {
+          confirmSubmitExam();
+        }
+      });
+
+      restartFilterBtn.addEventListener('click', () => {
+        if (confirm('Bạn có chắc muốn làm lại phần này từ đầu?')) {
+          resetProgress();
+        }
+      });
+
+      shuffleBtn.addEventListener('click', () => {
+        filteredQuestions.sort(() => Math.random() - 0.5);
+        resetProgress();
+      });
+
+      submitExamBtn.addEventListener('click', confirmSubmitExam);
+
+      document.getElementById('retryExamBtn').addEventListener('click', () => {
+        resetProgress();
+        if (currentMode === 'exam') startExamTimer();
+      });
+
+      document.getElementById('reviewMistakesBtn').addEventListener('click', () => {
+        // Filter to only wrong answers
+        const wrongQs = filteredQuestions.filter(q => userAnswers[q.id] !== undefined && userAnswers[q.id] !== q.answer);
+        if (wrongQs.length === 0) {
+          alert('Tuyệt vời! Bạn không làm sai câu nào!');
+          return;
+        }
+        filteredQuestions = wrongQs;
+        resetProgress(false);
+        resultCard.style.display = 'none';
+        questionCard.style.display = 'block';
+        renderCurrentQuestion();
+      });
+
+      document.getElementById('viewAllExplanationsBtn').addEventListener('click', () => {
+        switchMode('study');
+      });
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      modeTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-mode') === mode));
+
+      if (mode === 'study') {
+        interactiveQuizView.style.display = 'none';
+        studyListView.style.display = 'flex';
+        clearInterval(timerInterval);
+        timerBadge.style.display = 'none';
+      } else {
+        interactiveQuizView.style.display = 'grid';
+        studyListView.style.display = 'none';
+        resultCard.style.display = 'none';
+        questionCard.style.display = 'block';
+
+        if (mode === 'exam') {
+          timerBadge.style.display = 'flex';
+          submitExamBtn.style.display = 'block';
+          startExamTimer();
+        } else {
+          timerBadge.style.display = 'none';
+          submitExamBtn.style.display = 'none';
+          clearInterval(timerInterval);
+        }
+        resetProgress();
+      }
+    }
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      timeLeft = Math.min(filteredQuestions.length * 75, 45 * 60); // 75s per question or max 45m
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Đã hết thời gian làm bài! Hệ thống tự động nộp bài.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      timerText.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function filterQuestions() {
+      if (currentChapter === 'all') {
+        filteredQuestions = [...rawQuestions];
+      } else {
+        const chapNum = parseInt(currentChapter);
+        filteredQuestions = rawQuestions.filter(q => q.chapter === chapNum);
+      }
+      resetProgress();
+    }
+
+    function resetProgress(clearAnswers = true) {
+      if (clearAnswers) {
+        userAnswers = {};
+        examSubmitted = false;
+      }
+      currentIndex = 0;
+      resultCard.style.display = 'none';
+      questionCard.style.display = 'block';
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateStats();
+    }
+
+    function renderCurrentQuestion() {
+      if (!filteredQuestions || filteredQuestions.length === 0) {
+        qTitle.textContent = "Không có câu hỏi nào phù hợp.";
+        qOptions.innerHTML = "";
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      qChapterTag.textContent = q.chapterTitle;
+      qCounter.textContent = `Câu ${currentIndex + 1} / ${filteredQuestions.length}`;
+      qTitle.textContent = q.question;
+
+      // Render Options
+      const selectedIndex = userAnswers[q.id];
+      const hasAnswered = selectedIndex !== undefined;
+      const isPractice = currentMode === 'practice';
+      const isExam = currentMode === 'exam';
+
+      let optionsHtml = '';
+      const prefixes = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((opt, idx) => {
+        let optClasses = 'option-item';
+
+        if (isPractice && hasAnswered) {
+          optClasses += ' disabled';
+          if (idx === q.answer) {
+            optClasses += ' correct';
+          } else if (idx === selectedIndex) {
+            optClasses += ' wrong';
+          }
+        } else if (isExam) {
+          if (examSubmitted) {
+            optClasses += ' disabled';
+            if (idx === q.answer) optClasses += ' correct';
+            else if (idx === selectedIndex) optClasses += ' wrong';
+          } else if (idx === selectedIndex) {
+            optClasses += ' selected';
+          }
+        }
+
+        optionsHtml += `
+          <div class="${optClasses}" data-index="${idx}">
+            <div class="option-prefix">${prefixes[idx]}</div>
+            <div>${opt}</div>
+          </div>
+        `;
+      });
+
+      qOptions.innerHTML = optionsHtml;
+
+      // Option click events
+      qOptions.querySelectorAll('.option-item').forEach(el => {
+        el.addEventListener('click', () => {
+          if (isPractice && userAnswers[q.id] !== undefined) return;
+          if (isExam && examSubmitted) return;
+
+          const chosenIdx = parseInt(el.getAttribute('data-index'));
+          handleSelectOption(q.id, chosenIdx);
+        });
+      });
+
+      // Explanation display
+      if (isPractice && hasAnswered) {
+        qExplanation.style.display = 'block';
+        qExplanationText.textContent = q.explanation;
+      } else if (isExam && examSubmitted) {
+        qExplanation.style.display = 'block';
+        qExplanationText.textContent = q.explanation;
+      } else {
+        qExplanation.style.display = 'none';
+      }
+
+      // Buttons
+      prevBtn.disabled = currentIndex === 0;
+      if (currentIndex === filteredQuestions.length - 1) {
+        nextBtn.textContent = currentMode === 'exam' && !examSubmitted ? '📝 Nộp bài' : 'Hoàn thành';
+      } else {
+        nextBtn.textContent = 'Câu tiếp theo →';
+      }
+
+      updateActiveGridBtn();
+      updateProgressBar();
+    }
+
+    function handleSelectOption(qId, optionIdx) {
+      const q = filteredQuestions.find(item => item.id === qId);
+      userAnswers[qId] = optionIdx;
+
+      if (currentMode === 'practice') {
+        const isCorrect = optionIdx === q.answer;
+        playBeep(isCorrect ? 'correct' : 'wrong');
+      }
+
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateStats();
+    }
+
+    function renderQuestionGrid() {
+      questionGrid.innerHTML = '';
+      filteredQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'q-btn';
+        btn.textContent = idx + 1;
+
+        if (idx === currentIndex) btn.classList.add('current');
+
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          if (currentMode === 'practice' || examSubmitted) {
+            if (ans === q.answer) btn.classList.add('q-correct');
+            else btn.classList.add('q-wrong');
+          } else {
+            btn.classList.add('answered');
+          }
+        }
+
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          renderCurrentQuestion();
+        });
+
+        questionGrid.appendChild(btn);
+      });
+    }
+
+    function updateActiveGridBtn() {
+      const buttons = questionGrid.querySelectorAll('.q-btn');
+      buttons.forEach((b, idx) => {
+        b.classList.toggle('current', idx === currentIndex);
+      });
+    }
+
+    function updateStats() {
+      let correct = 0;
+      let wrong = 0;
+      let answeredCount = 0;
+
+      filteredQuestions.forEach(q => {
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      if (currentMode === 'practice' || examSubmitted) {
+        statCorrect.textContent = correct;
+        statWrong.textContent = wrong;
+      } else {
+        statCorrect.textContent = answeredCount;
+        statWrong.textContent = 0;
+      }
+
+      statUnanswered.textContent = filteredQuestions.length - answeredCount;
+    }
+
+    function updateProgressBar() {
+      const answeredCount = filteredQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      const pct = (answeredCount / filteredQuestions.length) * 100;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function confirmSubmitExam() {
+      const answeredCount = filteredQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      const unans = filteredQuestions.length - answeredCount;
+
+      let msg = 'Bạn có chắc chắn muốn nộp bài thi?';
+      if (unans > 0) {
+        msg = `Bạn còn ${unans} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`;
+      }
+
+      if (confirm(msg)) {
+        submitExam();
+      }
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      examSubmitted = true;
+
+      let correct = 0;
+      filteredQuestions.forEach(q => {
+        if (userAnswers[q.id] === q.answer) correct++;
+      });
+
+      const total = filteredQuestions.length;
+      const score10 = ((correct / total) * 10).toFixed(1);
+      const pct = Math.round((correct / total) * 100);
+
+      document.getElementById('scoreCircle').style.setProperty('--score-pct', pct);
+      document.getElementById('scorePct').textContent = `${score10}/10`;
+      document.getElementById('scoreFraction').textContent = `Đúng ${correct}/${total} câu (${pct}%)`;
+
+      let feedback = '';
+      if (pct >= 90) feedback = 'Xuất sắc! Bạn đã nắm cực kỳ vững kiến thức môn Thống kê!';
+      else if (pct >= 75) feedback = 'Rất tốt! Bạn đủ điều kiện đạt điểm cao trong kỳ thi chính thức.';
+      else if (pct >= 50) feedback = 'Khá ổn! Hãy xem lại các câu sai để củng cố thêm các công thức tính toán nhé.';
+      else feedback = 'Cần ôn tập thêm! Hãy đọc kỹ lại lý thuyết và các ví dụ giải chi tiết bên dưới.';
+
+      document.getElementById('resultFeedback').textContent = feedback;
+
+      questionCard.style.display = 'none';
+      resultCard.style.display = 'block';
+
+      renderQuestionGrid();
+      updateStats();
+    }
+
+    function renderStudyList() {
+      const prefixes = ['A', 'B', 'C', 'D'];
+      let html = '';
+
+      rawQuestions.forEach((q, idx) => {
+        html += `
+          <div class="study-item">
+            <div class="study-q-num">Câu ${idx + 1} (${q.chapterTitle})</div>
+            <div style="font-weight: 600; font-size: 1.05rem; margin-bottom: 0.75rem;">${q.question}</div>
+            <div class="study-options">
+              ${q.options.map((opt, oIdx) => `
+                <div class="study-opt ${oIdx === q.answer ? 'is-correct' : ''}">
+                  <strong>${prefixes[oIdx]}.</strong> ${opt} ${oIdx === q.answer ? '✅ (Đáp án đúng)' : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="explanation-box" style="display: block; margin-top: 0.75rem;">
+              <div class="explanation-header">💡 Giải thích chi tiết:</div>
+              <div class="explanation-content">${q.explanation}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      studyListView.innerHTML = html;
+    }
+
+    // Run Init
+    init();
+  </script>
+</body>
+</html>
