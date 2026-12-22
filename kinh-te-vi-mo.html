@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trắc Nghiệm Kinh Tế Vĩ Mô</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --secondary: #06b6d4;
+      --success: #10b981;
+      --success-light: #ecfdf5;
+      --danger: #ef4444;
+      --danger-light: #fef2f2;
+      --warning: #f59e0b;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+      --shadow-lg: 0 20px 30px -10px rgba(79, 70, 229, 0.12);
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="dark"] {
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-light: #1e1b4b;
+      --secondary: #0891b2;
+      --success: #059669;
+      --success-light: #064e3b;
+      --danger: #dc2626;
+      --danger-light: #450a0a;
+      --warning: #d97706;
+      --bg-main: #0b0f19;
+      --bg-card: #131b2e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.5);
+      --shadow-lg: 0 20px 30px -10px rgba(99, 102, 241, 0.2);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Header */
+    header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-icon {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      background: var(--border);
+      transform: translateY(-1px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+      width: 100%;
+    }
+
+    /* Mode Banner & Filters */
+    .hero-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 50%, #06b6d4 100%);
+      color: white;
+      border-radius: var(--radius-lg);
+      padding: 2.25rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      opacity: 0.92;
+      max-width: 650px;
+      margin-bottom: 1.5rem;
+    }
+
+    .mode-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .mode-tab {
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: white;
+      padding: 0.6rem 1.25rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mode-tab:hover, .mode-tab.active {
+      background: white;
+      color: var(--primary);
+      border-color: white;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      overflow-x: auto;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.75rem;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      white-space: nowrap;
+      padding: 0.55rem 1.1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Layout Grid */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 992px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Quiz Card */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      transition: border-color 0.2s;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chapter-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 0.35rem 0.75rem;
+      border-radius: 9999px;
+    }
+
+    .question-counter {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* Options */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-bottom: 2rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .option-item:hover:not(.disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateX(4px);
+    }
+
+    .option-prefix {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-item:hover .option-prefix {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* State classes */
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .option-item.selected .option-prefix {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .option-item.correct {
+      border-color: var(--success) !important;
+      background: var(--success-light) !important;
+      color: var(--text-main);
+    }
+    .option-item.correct .option-prefix {
+      background: var(--success) !important;
+      color: white !important;
+      border-color: var(--success) !important;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-light) !important;
+      color: var(--text-main);
+    }
+    .option-item.wrong .option-prefix {
+      background: var(--danger) !important;
+      color: white !important;
+      border-color: var(--danger) !important;
+    }
+
+    .option-item.disabled {
+      cursor: default;
+    }
+
+    /* Explanation Box */
+    .explanation-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-main);
+      border-left: 4px solid var(--primary);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .explanation-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .explanation-content {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Controls */
+    .quiz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-main);
+      border-color: var(--text-muted);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* Sidebar / Palette */
+    .sidebar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .timer-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--danger-light);
+      color: var(--danger);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 0.4rem 0.8rem;
+      border-radius: 9999px;
+      font-size: 0.95rem;
+    }
+
+    .progress-bar-container {
+      height: 8px;
+      background: var(--border);
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-item {
+      padding: 0.6rem 0.4rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-main);
+    }
+
+    .stat-num {
+      font-weight: 800;
+      font-size: 1.1rem;
+      font-family: var(--font-mono);
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .stat-correct .stat-num { color: var(--success); }
+    .stat-wrong .stat-num { color: var(--danger); }
+    .stat-unanswered .stat-num { color: var(--text-muted); }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .q-btn {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .q-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .q-btn.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      font-weight: 800;
+    }
+
+    .q-btn.answered {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .q-btn.q-correct {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+
+    .q-btn.q-wrong {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* Modal / Result View */
+    .result-view {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      display: none;
+    }
+
+    .score-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--score-pct) * 1%), var(--border) 0);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-circle-inner {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-percentage {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: var(--primary);
+    }
+
+    .score-fraction {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .result-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-feedback {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* All-Questions Study List Mode */
+    .study-list {
+      display: none;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .study-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .study-q-num {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .study-options {
+      margin: 1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .study-opt {
+      padding: 0.6rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .study-opt.is-correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      font-weight: 600;
+      color: var(--success);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3rem;
+    }
+
+    /* Print styling */
+    @media print {
+      header, .filter-bar, .quiz-controls, .sidebar-card, footer {
+        display: none !important;
+      }
+      .quiz-layout {
+        display: block;
+      }
+      .quiz-card, .study-item {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .q-table-wrap { overflow-x: auto; margin: 1rem 0; }
+    .q-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; font-weight: 500; }
+    .q-table th, .q-table td { border: 1px solid var(--border); padding: 0.5rem; text-align: center; }
+    .q-table th { background: var(--primary-light); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">📈</div>
+        <div>
+          <div>Quiz Kinh Tế Vĩ Mô</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a class="btn-icon" href="index.html" title="Chuyển sang Quiz Thống Kê Kinh Doanh" style="text-decoration: none;">📚</a>
+        <button class="btn-icon" id="themeToggleBtn" title="Chuyển chế độ sáng/tối">🌓</button>
+        <button class="btn-icon" id="soundToggleBtn" title="Bật/Tắt âm thanh">🔊</button>
+        <button class="btn-icon" id="printBtn" title="In / Xuất đề ôn tập">🖨️</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Hero Banner -->
+    <div class="hero-card">
+      <h1 class="hero-title">Trắc Nghiệm Kinh Tế Vĩ Mô</h1>
+      <p class="hero-subtitle">28 câu hỏi ôn thi kèm đáp án và lời giải. Hỗ trợ luyện tập phản hồi tức thì, thi thử có bấm giờ và xem lời giải chi tiết.</p>
+      
+      <div class="mode-badges">
+        <button class="mode-tab active" data-mode="practice" id="modePracticeBtn">
+          <span>🎯</span> Chế Độ Luyện Tập
+        </button>
+        <button class="mode-tab" data-mode="exam" id="modeExamBtn">
+          <span>⏱️</span> Thi Thử (Bấm Giờ)
+        </button>
+        <button class="mode-tab" data-mode="study" id="modeStudyBtn">
+          <span>📖</span> Toàn Bộ Đáp Án & Lời Giải
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-chapter="all">Tất cả (28 câu)</button>
+      <button class="filter-btn" data-chapter="1">Nhập môn &amp; đo lường (GDP, CPI) (7)</button>
+      <button class="filter-btn" data-chapter="2">Tiêu dùng, tiết kiệm &amp; số nhân (6)</button>
+      <button class="filter-btn" data-chapter="3">Tổng cung – Tổng cầu (AS–AD) (7)</button>
+      <button class="filter-btn" data-chapter="4">Tài khóa &amp; thị trường vốn vay (8)</button>
+    </div>
+
+    <!-- Quiz Layout (Practice & Exam Mode) -->
+    <div class="quiz-layout" id="interactiveQuizView">
+      <!-- Main Question Area -->
+      <div>
+        <div class="quiz-card" id="questionCard">
+          <div class="quiz-meta">
+            <span class="chapter-tag" id="qChapterTag">Chủ đề 1</span>
+            <span class="question-counter" id="qCounter">Câu 1 / 28</span>
+          </div>
+
+          <div class="question-title" id="qTitle">Đang tải câu hỏi...</div>
+
+          <div class="options-grid" id="qOptions">
+            <!-- Options dynamically injected -->
+          </div>
+
+          <div class="explanation-box" id="qExplanation" style="display: none;">
+            <div class="explanation-header">
+              <span>💡</span> Lời giải thích chi tiết:
+            </div>
+            <div class="explanation-content" id="qExplanationText"></div>
+          </div>
+
+          <div class="quiz-controls">
+            <button class="btn btn-secondary" id="prevBtn">← Câu trước</button>
+            <button class="btn btn-secondary" id="restartFilterBtn">🔄 Làm lại phần này</button>
+            <button class="btn btn-primary" id="nextBtn">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <!-- Result View (Hidden initially) -->
+        <div class="quiz-card result-view" id="resultCard">
+          <div class="score-circle" id="scoreCircle" style="--score-pct: 0;">
+            <div class="score-circle-inner">
+              <div class="score-percentage" id="scorePct">0%</div>
+              <div class="score-fraction" id="scoreFraction">0/0</div>
+            </div>
+          </div>
+          <h2 class="result-title" id="resultTitle">Hoàn Thành Bài Thi!</h2>
+          <p class="result-feedback" id="resultFeedback">Bạn đã hoàn thành tất cả các câu hỏi được chọn.</p>
+          
+          <div class="result-actions">
+            <button class="btn btn-primary" id="retryExamBtn">🔄 Thi lại lần nữa</button>
+            <button class="btn btn-secondary" id="reviewMistakesBtn">❌ Xem lại câu sai / bỏ trống</button>
+            <button class="btn btn-secondary" id="viewAllExplanationsBtn">📖 Xem toàn bộ lời giải</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside>
+        <div class="sidebar-card">
+          <div class="sidebar-title">
+            <span>Tiến độ làm bài</span>
+            <div class="timer-badge" id="timerBadge" style="display: none;">
+              <span>⏱️</span> <span id="timerText">45:00</span>
+            </div>
+          </div>
+
+          <div class="progress-bar-container">
+            <div class="progress-fill" id="progressBar"></div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-item stat-correct">
+              <div class="stat-num" id="statCorrect">0</div>
+              <div class="stat-label">Đúng</div>
+            </div>
+            <div class="stat-item stat-wrong">
+              <div class="stat-num" id="statWrong">0</div>
+              <div class="stat-label">Sai</div>
+            </div>
+            <div class="stat-item stat-unanswered">
+              <div class="stat-num" id="statUnanswered">0</div>
+              <div class="stat-label">Còn lại</div>
+            </div>
+          </div>
+
+          <div class="question-grid" id="questionGrid">
+            <!-- Numbers injected -->
+          </div>
+
+          <div class="sidebar-actions">
+            <button class="btn btn-primary" id="submitExamBtn" style="display: none; width: 100%;">
+              📝 Nộp bài thi
+            </button>
+            <button class="btn btn-secondary" id="shuffleBtn" style="width: 100%;">
+              🔀 Đảo thứ tự câu hỏi
+            </button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Study List Mode (All Questions & Explanations) -->
+    <div class="study-list" id="studyListView">
+      <!-- Injected list of all questions with answers & explanations -->
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Hệ thống trắc nghiệm ôn tập Kinh Tế Vĩ Mô &copy; 2026.</p>
+  </footer>
+
+  <script>
+    // COMPLETE QUIZ DATABASE
+    const rawQuestions = [
+      {
+        "id": 1,
+        "chapter": 2,
+        "chapterTitle": "Chủ đề 2. Tiêu dùng, tiết kiệm & số nhân",
+        "question": "Giả sử trong một nền kinh tế, hệ số nhân chi tiêu k = 4. Đầu tư tăng thêm 100 tỷ đồng và xuất khẩu tăng thêm 50 tỷ đồng. Tác động ròng của thay đổi này đến sản lượng cân bằng là:",
+        "options": [
+          "Tăng 150 tỷ đồng",
+          "Tăng 400 tỷ đồng",
+          "Tăng 600 tỷ đồng",
+          "Không tính được vì không biết MPC"
+        ],
+        "answer": 2,
+        "explanation": "ΔY = k × (ΔI + ΔX) = 4 × (100 + 50) = 600 tỷ đồng. Đã cho sẵn k nên không cần biết MPC."
+      },
+      {
+        "id": 2,
+        "chapter": 3,
+        "chapterTitle": "Chủ đề 3. Tổng cung – Tổng cầu (AS–AD)",
+        "question": "Theo hiệu ứng tỉ giá hối đoái, đường tổng cầu dốc xuống bởi vì:",
+        "options": [
+          "Mức giá trong nước cao hơn làm cho một số người tiêu dùng chuyển từ mua hàng nội sang mua hàng ngoại",
+          "Mức giá trong nước cao hơn làm cho một số người tiêu dùng chuyển từ mua hàng ngoại sang mua hàng nội",
+          "Mức giá cao hơn làm tăng giá trị lượng tiền nắm giữ và tiêu dùng tăng lên",
+          "Mức giá cao hơn làm giảm giá trị lượng tiền nắm giữ và tiêu dùng giảm đi"
+        ],
+        "answer": 0,
+        "explanation": "Giá trong nước tăng → hàng nội đắt tương đối so với hàng ngoại → nhập khẩu tăng, xuất khẩu giảm → NX giảm → lượng tổng cầu giảm. Phương án D mô tả đúng một hiệu ứng khác: hiệu ứng của cải (tài sản)."
+      },
+      {
+        "id": 3,
+        "chapter": 2,
+        "chapterTitle": "Chủ đề 2. Tiêu dùng, tiết kiệm & số nhân",
+        "question": "Tìm câu sai trong các câu sau:",
+        "options": [
+          "MPC + MPM = 1",
+          "MPC + MPS = 1",
+          "MPC = 1 – MPS",
+          "MPC = ΔC / ΔYd"
+        ],
+        "answer": 0,
+        "explanation": "Thu nhập khả dụng tăng thêm chỉ được chia cho tiêu dùng và tiết kiệm, nên MPC + MPS = 1. MPM là xu hướng nhập khẩu cận biên, không có quan hệ cộng với MPC bằng 1."
+      },
+      {
+        "id": 4,
+        "chapter": 3,
+        "chapterTitle": "Chủ đề 3. Tổng cung – Tổng cầu (AS–AD)",
+        "question": "Trên hệ trục toạ độ biểu diễn sản lượng và mức giá chung, Chính phủ giảm chi tiêu làm đường tổng cầu ……… và chính phủ tăng thuế làm đường tổng cầu ………",
+        "options": [
+          "Dịch chuyển xuống dưới; dịch chuyển xuống dưới",
+          "Dịch chuyển lên trên; dịch chuyển lên trên",
+          "Không dịch chuyển; không dịch chuyển",
+          "Dịch chuyển xuống dưới; dịch chuyển lên trên"
+        ],
+        "answer": 0,
+        "explanation": "Giảm G trực tiếp làm giảm tổng cầu. Tăng thuế làm giảm thu nhập khả dụng → giảm C → giảm tổng cầu. Cả hai đều là chính sách tài khoá thu hẹp, khiến AD dịch sang trái (xuống dưới)."
+      },
+      {
+        "id": 5,
+        "chapter": 2,
+        "chapterTitle": "Chủ đề 2. Tiêu dùng, tiết kiệm & số nhân",
+        "question": "Nếu xuất khẩu là EX = 500, và hàm nhập khẩu là IM = 200 + 0,5Y, thì hàm xuất khẩu ròng là:",
+        "options": [
+          "NX = 500 + 0,5Y",
+          "NX = 300 - 0,5Y",
+          "NX = 500 - 0,5Y",
+          "NX = 300 + 0,5Y"
+        ],
+        "answer": 1,
+        "explanation": "NX = EX − IM = 500 − (200 + 0,5Y) = 300 − 0,5Y. Nhớ đổi dấu cả hai số hạng khi bỏ ngoặc."
+      },
+      {
+        "id": 6,
+        "chapter": 3,
+        "chapterTitle": "Chủ đề 3. Tổng cung – Tổng cầu (AS–AD)",
+        "question": "Tổng cầu trong nền kinh tế chịu tác động của:",
+        "options": [
+          "Chi tiêu của chính phủ",
+          "Thu nhập quốc gia",
+          "Thuế",
+          "Tất cả các đáp án đều đúng"
+        ],
+        "answer": 3,
+        "explanation": "AD = C + I + G + NX. Chi tiêu chính phủ là thành phần G; thu nhập và thuế quyết định thu nhập khả dụng nên tác động đến C (thu nhập còn tác động đến nhập khẩu)."
+      },
+      {
+        "id": 7,
+        "chapter": 1,
+        "chapterTitle": "Chủ đề 1. Nhập môn & đo lường (GDP, CPI)",
+        "question": "Kinh tế vĩ mô nghiên cứu những chủ đề nào dưới đây?",
+        "options": [
+          "Chính sách tài khoá",
+          "Chính sách tiền tệ",
+          "Chính sách thu nhập",
+          "Tất cả các đáp án đều đúng"
+        ],
+        "answer": 3,
+        "explanation": "Chính sách tài khoá, tiền tệ và thu nhập đều là các chính sách điều tiết toàn bộ nền kinh tế, thuộc phạm vi kinh tế vĩ mô."
+      },
+      {
+        "id": 8,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Tổ chức nào dưới đây không phải trung gian tài chính?",
+        "options": [
+          "Ngân hàng thương mại",
+          "Quỹ công đoàn",
+          "Quỹ đầu tư mở",
+          "Quỹ đầu tư tương hỗ"
+        ],
+        "answer": 1,
+        "explanation": "Trung gian tài chính huy động vốn từ người tiết kiệm rồi chuyển đến người cần vốn, như ngân hàng và các quỹ đầu tư. Quỹ công đoàn phục vụ hoạt động và phúc lợi của đoàn viên, không làm chức năng dẫn vốn này."
+      },
+      {
+        "id": 9,
+        "chapter": 1,
+        "chapterTitle": "Chủ đề 1. Nhập môn & đo lường (GDP, CPI)",
+        "question": "Trong các yếu tố sau, yếu tố nào không được tính vào GDP?",
+        "options": [
+          "Thu nhập chuyển giao (trợ cấp)",
+          "Mua xe mới",
+          "Tiền lương công nhân",
+          "Chi tiêu đầu tư"
+        ],
+        "answer": 0,
+        "explanation": "Trợ cấp chỉ là chuyển tiền từ người này sang người khác, không đổi lấy hàng hoá hay dịch vụ mới. Mua xe mới thuộc C, đầu tư thuộc I, tiền lương được tính khi đo GDP theo phương pháp thu nhập."
+      },
+      {
+        "id": 10,
+        "chapter": 1,
+        "chapterTitle": "Chủ đề 1. Nhập môn & đo lường (GDP, CPI)",
+        "question": "Xét một nền kinh tế giả định mà người dân chỉ mua 2 sản phẩm là gạo và thịt lợn. Năm cơ sở là 2020. Tỷ lệ lạm phát năm 2021 là:",
+        "table": "<div class=\"q-table-wrap\"><table class=\"q-table\"><thead><tr><th rowspan=\"2\">Năm</th><th colspan=\"2\">Thịt lợn</th><th colspan=\"2\">Gạo</th></tr><tr><th>Giá (triệu đồng/tấn)</th><th>Lượng (tấn)</th><th>Giá (triệu đồng/tấn)</th><th>Lượng (tấn)</th></tr></thead><tbody><tr><td>2020</td><td>2</td><td>100</td><td>1</td><td>100</td></tr><tr><td>2021</td><td>2,5</td><td>90</td><td>0,9</td><td>120</td></tr><tr><td>2022</td><td>2,75</td><td>105</td><td>1</td><td>130</td></tr></tbody></table></div>",
+        "options": [
+          "13,3%",
+          "9,2%",
+          "0%",
+          "11%"
+        ],
+        "answer": 0,
+        "explanation": "Đề nói về giỏ hàng người dân mua nên tính theo CPI, cố định giỏ hàng năm 2020 (100 tấn thịt, 100 tấn gạo). Chi phí 2020 = 2×100 + 1×100 = 300. Chi phí 2021 = 2,5×100 + 0,9×100 = 340. CPI 2021 = 340/300 × 100 = 113,3 → lạm phát 13,3%. Lưu ý: nếu đề yêu cầu tính theo chỉ số điều chỉnh GDP thì dùng lượng năm 2021: 333/300 = 111 → 11% (phương án D)."
+      },
+      {
+        "id": 11,
+        "chapter": 1,
+        "chapterTitle": "Chủ đề 1. Nhập môn & đo lường (GDP, CPI)",
+        "question": "Lợi nhuận của một chi nhánh của công ty Việt Nam tại Trung Quốc được tính vào:",
+        "options": [
+          "GNP của Việt Nam và Trung Quốc",
+          "GDP của Trung Quốc và GNP của Việt Nam",
+          "GDP của Trung Quốc và Việt Nam",
+          "GDP của Việt Nam và GNP của Trung Quốc"
+        ],
+        "answer": 1,
+        "explanation": "GDP tính theo lãnh thổ: tạo ra tại Trung Quốc → GDP Trung Quốc. GNP tính theo quốc tịch chủ sở hữu: công ty Việt Nam → GNP Việt Nam."
+      },
+      {
+        "id": 12,
+        "chapter": 3,
+        "chapterTitle": "Chủ đề 3. Tổng cung – Tổng cầu (AS–AD)",
+        "question": "Điều nào dưới đây không làm dịch chuyển đường tổng cung ngắn hạn sang bên trái?",
+        "options": [
+          "Các doanh nghiệp dự tính mức giá sẽ giảm mạnh trong tương lai",
+          "Giá cả các nguyên liệu thiết yếu tăng",
+          "Năng suất lao động giảm",
+          "Tiền lương tăng"
+        ],
+        "answer": 0,
+        "explanation": "Giá nguyên liệu tăng, năng suất giảm và tiền lương tăng đều làm tăng chi phí sản xuất → SRAS dịch trái. Ngược lại, mức giá kỳ vọng giảm làm SRAS dịch phải."
+      },
+      {
+        "id": 13,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Ngân sách chính phủ thặng dư khi:",
+        "options": [
+          "Tổng chi mua hàng hóa và dịch vụ của chính phủ = tổng thu thuế + thu từ trái phiếu chính phủ",
+          "Tổng chi ngân sách của chính phủ nhỏ hơn tổng thu thuế",
+          "Tổng chi ngân sách của chính phủ nhỏ hơn tiêu dùng cá nhân/hộ gia đình",
+          "Tổng chi ngân sách của chính phủ lớn hơn tiêu dùng cá nhân/hộ gia đình"
+        ],
+        "answer": 1,
+        "explanation": "Cán cân ngân sách = Thu (T) − Chi (G). Thặng dư khi T > G. Tiền bán trái phiếu là khoản vay, không phải nguồn thu tạo thặng dư."
+      },
+      {
+        "id": 14,
+        "chapter": 2,
+        "chapterTitle": "Chủ đề 2. Tiêu dùng, tiết kiệm & số nhân",
+        "question": "Đường tiết kiệm mô tả mối quan hệ giữa:",
+        "options": [
+          "Mức tiêu dùng của hộ gia đình và mức GDP thực tế",
+          "Mức tiêu dùng và mức tiết kiệm của hộ gia đình",
+          "Mức tiết kiệm và mức thu nhập khả dụng của hộ gia đình",
+          "Mức tiêu dùng và mức thu nhập khả dụng của hộ gia đình"
+        ],
+        "answer": 2,
+        "explanation": "Hàm tiết kiệm S = −C₀ + MPS × Yd, tức tiết kiệm theo thu nhập khả dụng. Phương án D là đường tiêu dùng."
+      },
+      {
+        "id": 15,
+        "chapter": 1,
+        "chapterTitle": "Chủ đề 1. Nhập môn & đo lường (GDP, CPI)",
+        "question": "Kinh tế vĩ mô nghiên cứu đến:",
+        "options": [
+          "Hành vi của một công ty",
+          "Quyết định tiêu dùng của một cá nhân",
+          "Mức giá chung và tổng sản lượng của nền kinh tế",
+          "Sản lượng của một doanh nghiệp cụ thể"
+        ],
+        "answer": 2,
+        "explanation": "Vĩ mô nghiên cứu tổng thể nền kinh tế: tổng sản lượng, mức giá chung, thất nghiệp... Ba phương án còn lại thuộc kinh tế vi mô."
+      },
+      {
+        "id": 16,
+        "chapter": 1,
+        "chapterTitle": "Chủ đề 1. Nhập môn & đo lường (GDP, CPI)",
+        "question": "...... là toàn bộ giá trị sản phẩm cuối cùng được tạo ra trên lãnh thổ một quốc gia trong một thời kỳ nhất định.",
+        "options": [
+          "Thu nhập khả dụng",
+          "Sản phẩm quốc dân",
+          "Tổng sản phẩm quốc dân",
+          "Tổng sản phẩm quốc nội"
+        ],
+        "answer": 3,
+        "explanation": "Từ khoá là \"trên lãnh thổ\" → GDP, tổng sản phẩm quốc nội. GNP (quốc dân) tính theo công dân của quốc gia, dù sản xuất ở đâu."
+      },
+      {
+        "id": 17,
+        "chapter": 2,
+        "chapterTitle": "Chủ đề 2. Tiêu dùng, tiết kiệm & số nhân",
+        "question": "Trong nền kinh tế giản đơn nếu MPC = 0,75 thì số nhân chi tiêu là:",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "answer": 2,
+        "explanation": "k = 1 / (1 − MPC) = 1 / (1 − 0,75) = 1 / 0,25 = 4."
+      },
+      {
+        "id": 18,
+        "chapter": 3,
+        "chapterTitle": "Chủ đề 3. Tổng cung – Tổng cầu (AS–AD)",
+        "question": "Chu kỳ kinh doanh là:",
+        "options": [
+          "Sự điều chỉnh tự nhiên của mức giá",
+          "Sự biến động có quy luật của sản lượng thực tế quanh mức sản lượng tiềm năng",
+          "Sự gia tăng liên tục của lạm phát",
+          "Sự thay đổi ngẫu nhiên trong thị trường tài chính"
+        ],
+        "answer": 1,
+        "explanation": "Chu kỳ kinh doanh là dao động của sản lượng thực tế quanh sản lượng tiềm năng, qua các pha mở rộng, đỉnh, suy thoái và đáy."
+      },
+      {
+        "id": 19,
+        "chapter": 1,
+        "chapterTitle": "Chủ đề 1. Nhập môn & đo lường (GDP, CPI)",
+        "question": "Chỉ số giá tiêu dùng trong nền kinh tế đo lường:",
+        "options": [
+          "Thay đổi giá cả của một nền kinh tế",
+          "Thay đổi lượng cung tiền",
+          "Mức chi phí trung bình của 1 giỏ hàng hoá và dịch vụ mà người tiêu dùng điển hình mua trong những khoảng thời gian nhất định",
+          "Thay đổi mức giá của một ngành nhất định"
+        ],
+        "answer": 2,
+        "explanation": "CPI đo chi phí của giỏ hàng hoá và dịch vụ mà người tiêu dùng điển hình mua. Phương án A quá rộng: giá của toàn bộ hàng hoá sản xuất trong nước do chỉ số điều chỉnh GDP phản ánh."
+      },
+      {
+        "id": 20,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Nếu lãi suất thị trường hiện tại thấp hơn lãi suất cân bằng, thị trường vốn sẽ:",
+        "options": [
+          "Thâm hụt và lãi suất sẽ tăng",
+          "Thâm hụt và lãi suất sẽ giảm",
+          "Thặng dư và lãi suất sẽ tăng",
+          "Thặng dư và lãi suất sẽ giảm"
+        ],
+        "answer": 0,
+        "explanation": "Lãi suất thấp hơn cân bằng → lượng cầu vốn > lượng cung vốn → thiếu hụt vốn → lãi suất bị đẩy tăng về mức cân bằng."
+      },
+      {
+        "id": 21,
+        "chapter": 2,
+        "chapterTitle": "Chủ đề 2. Tiêu dùng, tiết kiệm & số nhân",
+        "question": "Số nhân chi tiêu càng nhỏ khi:",
+        "options": [
+          "Xu hướng nhập khẩu cận biên càng lớn và thuế suất càng nhỏ",
+          "Xu hướng tiết kiệm cận biên càng lớn và thuế suất càng lớn",
+          "Xu hướng nhập khẩu cận biên càng nhỏ và thuế suất càng nhỏ",
+          "Xu hướng nhập khẩu cận biên càng lớn và xu hướng tiêu dùng cận biên càng lớn"
+        ],
+        "answer": 1,
+        "explanation": "k = 1 / [1 − MPC(1 − t) + MPM]. Tiết kiệm, thuế và nhập khẩu là các khoản rò rỉ: MPS, t, MPM càng lớn thì k càng nhỏ. Chỉ phương án B có cả hai yếu tố cùng làm giảm k."
+      },
+      {
+        "id": 22,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Đâu là công cụ Chính phủ sử dụng trong chính sách tài khóa?",
+        "options": [
+          "Lương tối thiểu",
+          "Lãi suất",
+          "Chi tiêu ngân sách",
+          "Dự trữ bắt buộc"
+        ],
+        "answer": 2,
+        "explanation": "Hai công cụ của chính sách tài khoá là chi tiêu ngân sách (G) và thuế (T). Lãi suất và dự trữ bắt buộc là công cụ của chính sách tiền tệ."
+      },
+      {
+        "id": 23,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Nếu công chúng giảm tiêu dùng 1000 tỉ đồng và chính phủ tăng chi tiêu 1000 tỉ đồng (các yếu tố khác không đổi), thì trường hợp nào sau đây là đúng?",
+        "options": [
+          "Tiết kiệm quốc dân tăng và nền kinh tế sẽ tăng trưởng nhanh hơn",
+          "Chưa có đủ thông tin để kết luận về sự thay đổi của tiết kiệm quốc dân",
+          "Tiết kiệm quốc dân không thay đổi",
+          "Tiết kiệm quốc dân giảm và nền kinh tế tăng trưởng chậm hơn"
+        ],
+        "answer": 2,
+        "explanation": "Tiết kiệm quốc dân S = Y − C − G. C giảm 1000 và G tăng 1000 bù trừ nhau: ΔS = −(−1000) − 1000 = 0. Tiết kiệm tư nhân tăng 1000, tiết kiệm chính phủ giảm 1000."
+      },
+      {
+        "id": 24,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Sự gia tăng thâm hụt ngân sách sẽ gây ra:",
+        "options": [
+          "Tình trạng thiếu vốn tại mức lãi suất ban đầu, dẫn tới lãi suất giảm",
+          "Tình trạng dư vốn tại mức lãi suất ban đầu, dẫn tới lãi suất giảm",
+          "Tình trạng dư vốn tại mức lãi suất ban đầu, dẫn tới lãi suất tăng",
+          "Tình trạng thiếu vốn tại mức lãi suất ban đầu, dẫn tới lãi suất tăng"
+        ],
+        "answer": 3,
+        "explanation": "Thâm hụt tăng → tiết kiệm chính phủ giảm → cung vốn vay dịch trái → thiếu vốn tại lãi suất ban đầu → lãi suất tăng, lấn át đầu tư tư nhân."
+      },
+      {
+        "id": 25,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Sự kiện nào sau đây không làm dịch chuyển đường cung hoặc đường cầu vốn vay?",
+        "options": [
+          "Sự gia tăng lãi suất trên thị trường vốn vay",
+          "Miễn giảm thuế cho việc mua và lắp đặt thiết bị mới trong các nhà máy",
+          "Tăng thuế đánh vào thu nhập từ tiền lãi",
+          "Người dân tăng tiết kiệm vì lo ngại kinh tế suy thoái trong tương lai"
+        ],
+        "answer": 0,
+        "explanation": "Lãi suất là biến trên trục tung (giá của vốn vay), nên thay đổi lãi suất chỉ gây di chuyển dọc theo đường. B làm dịch đường cầu; C và D làm dịch đường cung."
+      },
+      {
+        "id": 26,
+        "chapter": 4,
+        "chapterTitle": "Chủ đề 4. Tài khóa & thị trường vốn vay",
+        "question": "Chính sách tài khoá không phải là công cụ lý tưởng để quản lý tổng cầu trong ngắn hạn do:",
+        "options": [
+          "Chính sách tài khoá không thể thay đổi một cách nhanh chóng",
+          "Rất khó khăn khi thực hiện chính sách tài khoá thu hẹp",
+          "Khó xác định chính xác số nhân và liều lượng điều chỉnh G và T",
+          "Các câu trên đều đúng"
+        ],
+        "answer": 3,
+        "explanation": "Cả ba đều là hạn chế thực tế: độ trễ khi ban hành và thực thi, tăng thuế hay cắt chi tiêu khó được ủng hộ, và khó ước lượng đúng số nhân."
+      },
+      {
+        "id": 27,
+        "chapter": 3,
+        "chapterTitle": "Chủ đề 3. Tổng cung – Tổng cầu (AS–AD)",
+        "question": "Trong dài hạn, AS_LR (đường tổng cung dài hạn) phụ thuộc vào:",
+        "options": [
+          "Giá cả",
+          "Nguồn lực và công nghệ",
+          "Lãi suất",
+          "Thuế"
+        ],
+        "answer": 1,
+        "explanation": "Tổng cung dài hạn thẳng đứng tại sản lượng tiềm năng, do lao động, vốn, tài nguyên và công nghệ quyết định, không phụ thuộc mức giá."
+      },
+      {
+        "id": 28,
+        "chapter": 3,
+        "chapterTitle": "Chủ đề 3. Tổng cung – Tổng cầu (AS–AD)",
+        "question": "Sản lượng cân bằng sẽ tăng nếu:",
+        "options": [
+          "Đường tổng cung AS dịch chuyển sang phải và đường tổng cầu AD không dịch chuyển",
+          "Đường tổng cung AS dịch chuyển sang trái và đường tổng cầu AD không dịch chuyển",
+          "Đường tổng cầu AD dịch chuyển sang trái và đường tổng cung AS dịch chuyển sang phải",
+          "Đường tổng cầu AD dịch chuyển sang trái và đường tổng cung AS không dịch chuyển"
+        ],
+        "answer": 0,
+        "explanation": "AS dịch phải, AD giữ nguyên → sản lượng tăng, giá giảm. B và D làm sản lượng giảm; C chưa kết luận được vì hai tác động ngược chiều nhau."
+      }
+    ];
+
+    // STATE MANAGEMENT
+    let currentMode = 'practice'; // 'practice' | 'exam' | 'study'
+    let currentChapter = 'all';
+    let filteredQuestions = [...rawQuestions];
+    let currentIndex = 0;
+    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let examSubmitted = false;
+    let timerInterval = null;
+    let timeLeft = 45 * 60; // 45 minutes
+    let soundEnabled = true;
+
+    // DOM ELEMENTS
+    const qChapterTag = document.getElementById('qChapterTag');
+    const qCounter = document.getElementById('qCounter');
+    const qTitle = document.getElementById('qTitle');
+    const qOptions = document.getElementById('qOptions');
+    const qExplanation = document.getElementById('qExplanation');
+    const qExplanationText = document.getElementById('qExplanationText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const restartFilterBtn = document.getElementById('restartFilterBtn');
+    const progressBar = document.getElementById('progressBar');
+    const statCorrect = document.getElementById('statCorrect');
+    const statWrong = document.getElementById('statWrong');
+    const statUnanswered = document.getElementById('statUnanswered');
+    const questionGrid = document.getElementById('questionGrid');
+    const timerBadge = document.getElementById('timerBadge');
+    const timerText = document.getElementById('timerText');
+    const submitExamBtn = document.getElementById('submitExamBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const questionCard = document.getElementById('questionCard');
+    const resultCard = document.getElementById('resultCard');
+    const interactiveQuizView = document.getElementById('interactiveQuizView');
+    const studyListView = document.getElementById('studyListView');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const modeTabs = document.querySelectorAll('.mode-tab');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    // Audio SFX Synthesis
+    function playBeep(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+          osc.frequency.setValueAtTime(880, ctx.currentTime + 0.08); // A5
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.3);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(160, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        }
+      } catch (e) {}
+    }
+
+    // INITIALIZATION
+    function init() {
+      setupEventListeners();
+      filterQuestions();
+      renderStudyList();
+    }
+
+    function setupEventListeners() {
+      // Theme toggle
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = document.body.getAttribute('data-theme') === 'dark';
+        document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        themeToggleBtn.textContent = isDark ? '🌓' : '☀️';
+      });
+
+      // Sound toggle
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.textContent = soundEnabled ? '🔊' : '🔇';
+      });
+
+      // Print
+      printBtn.addEventListener('click', () => {
+        switchMode('study');
+        setTimeout(() => window.print(), 200);
+      });
+
+      // Mode switching
+      modeTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          switchMode(tab.getAttribute('data-mode'));
+        });
+      });
+
+      // Chapter Filtering
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentChapter = btn.getAttribute('data-chapter');
+          filterQuestions();
+        });
+      });
+
+      // Navigation
+      prevBtn.addEventListener('click', () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderCurrentQuestion();
+        }
+      });
+
+      nextBtn.addEventListener('click', () => {
+        if (currentIndex < filteredQuestions.length - 1) {
+          currentIndex++;
+          renderCurrentQuestion();
+        } else if (examSubmitted) {
+          questionCard.style.display = 'none';
+          resultCard.style.display = 'block';
+        } else {
+          confirmSubmitExam();
+        }
+      });
+
+      restartFilterBtn.addEventListener('click', () => {
+        if (confirm('Bạn có chắc muốn làm lại phần này từ đầu?')) {
+          resetProgress();
+        }
+      });
+
+      shuffleBtn.addEventListener('click', () => {
+        filteredQuestions.sort(() => Math.random() - 0.5);
+        resetProgress();
+      });
+
+      submitExamBtn.addEventListener('click', confirmSubmitExam);
+
+      document.getElementById('retryExamBtn').addEventListener('click', () => {
+        filterQuestions();
+      });
+
+      document.getElementById('reviewMistakesBtn').addEventListener('click', () => {
+        // Filter to only wrong answers
+        const wrongQs = filteredQuestions.filter(q => userAnswers[q.id] !== q.answer);
+        if (wrongQs.length === 0) {
+          alert('Tuyệt vời! Bạn không làm sai câu nào!');
+          return;
+        }
+        filteredQuestions = wrongQs;
+        resetProgress(false);
+        resultCard.style.display = 'none';
+        questionCard.style.display = 'block';
+        renderCurrentQuestion();
+      });
+
+      document.getElementById('viewAllExplanationsBtn').addEventListener('click', () => {
+        switchMode('study');
+      });
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      modeTabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-mode') === mode));
+
+      if (mode === 'study') {
+        interactiveQuizView.style.display = 'none';
+        studyListView.style.display = 'flex';
+        clearInterval(timerInterval);
+        timerBadge.style.display = 'none';
+      } else {
+        interactiveQuizView.style.display = 'grid';
+        studyListView.style.display = 'none';
+        resultCard.style.display = 'none';
+        questionCard.style.display = 'block';
+
+        if (mode === 'exam') {
+          timerBadge.style.display = 'flex';
+          submitExamBtn.style.display = 'block';
+        } else {
+          timerBadge.style.display = 'none';
+          submitExamBtn.style.display = 'none';
+          clearInterval(timerInterval);
+        }
+        resetProgress();
+      }
+    }
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      timeLeft = Math.min(filteredQuestions.length * 75, 45 * 60); // 75s per question or max 45m
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('Đã hết thời gian làm bài! Hệ thống tự động nộp bài.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      timerText.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function filterQuestions() {
+      if (currentChapter === 'all') {
+        filteredQuestions = [...rawQuestions];
+      } else {
+        const chapNum = parseInt(currentChapter);
+        filteredQuestions = rawQuestions.filter(q => q.chapter === chapNum);
+      }
+      resetProgress();
+    }
+
+    function resetProgress(clearAnswers = true) {
+      if (clearAnswers) {
+        userAnswers = {};
+        examSubmitted = false;
+        if (currentMode === 'exam') startExamTimer();
+      }
+      currentIndex = 0;
+      resultCard.style.display = 'none';
+      questionCard.style.display = 'block';
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateStats();
+    }
+
+    function renderCurrentQuestion() {
+      if (!filteredQuestions || filteredQuestions.length === 0) {
+        qTitle.textContent = "Không có câu hỏi nào phù hợp.";
+        qOptions.innerHTML = "";
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      qChapterTag.textContent = q.chapterTitle;
+      qCounter.textContent = `Câu ${currentIndex + 1} / ${filteredQuestions.length}`;
+      qTitle.textContent = q.question;
+      if (q.table) qTitle.insertAdjacentHTML('beforeend', q.table);
+
+      // Render Options
+      const selectedIndex = userAnswers[q.id];
+      const hasAnswered = selectedIndex !== undefined;
+      const isPractice = currentMode === 'practice';
+      const isExam = currentMode === 'exam';
+
+      let optionsHtml = '';
+      const prefixes = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((opt, idx) => {
+        let optClasses = 'option-item';
+
+        if (isPractice && hasAnswered) {
+          optClasses += ' disabled';
+          if (idx === q.answer) {
+            optClasses += ' correct';
+          } else if (idx === selectedIndex) {
+            optClasses += ' wrong';
+          }
+        } else if (isExam) {
+          if (examSubmitted) {
+            optClasses += ' disabled';
+            if (idx === q.answer) optClasses += ' correct';
+            else if (idx === selectedIndex) optClasses += ' wrong';
+          } else if (idx === selectedIndex) {
+            optClasses += ' selected';
+          }
+        }
+
+        optionsHtml += `
+          <div class="${optClasses}" data-index="${idx}">
+            <div class="option-prefix">${prefixes[idx]}</div>
+            <div>${opt}</div>
+          </div>
+        `;
+      });
+
+      qOptions.innerHTML = optionsHtml;
+
+      // Option click events
+      qOptions.querySelectorAll('.option-item').forEach(el => {
+        el.addEventListener('click', () => {
+          if (isPractice && userAnswers[q.id] !== undefined) return;
+          if (isExam && examSubmitted) return;
+
+          const chosenIdx = parseInt(el.getAttribute('data-index'));
+          handleSelectOption(q.id, chosenIdx);
+        });
+      });
+
+      // Explanation display
+      if (isPractice && hasAnswered) {
+        qExplanation.style.display = 'block';
+        qExplanationText.textContent = q.explanation;
+      } else if (isExam && examSubmitted) {
+        qExplanation.style.display = 'block';
+        qExplanationText.textContent = q.explanation;
+      } else {
+        qExplanation.style.display = 'none';
+      }
+
+      // Buttons
+      prevBtn.disabled = currentIndex === 0;
+      if (currentIndex === filteredQuestions.length - 1) {
+        nextBtn.textContent = currentMode === 'exam' && !examSubmitted ? '📝 Nộp bài' : 'Hoàn thành';
+      } else {
+        nextBtn.textContent = 'Câu tiếp theo →';
+      }
+
+      updateActiveGridBtn();
+      updateProgressBar();
+    }
+
+    function handleSelectOption(qId, optionIdx) {
+      const q = filteredQuestions.find(item => item.id === qId);
+      userAnswers[qId] = optionIdx;
+
+      if (currentMode === 'practice') {
+        const isCorrect = optionIdx === q.answer;
+        playBeep(isCorrect ? 'correct' : 'wrong');
+      }
+
+      renderCurrentQuestion();
+      renderQuestionGrid();
+      updateStats();
+    }
+
+    function renderQuestionGrid() {
+      questionGrid.innerHTML = '';
+      filteredQuestions.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'q-btn';
+        btn.textContent = idx + 1;
+
+        if (idx === currentIndex) btn.classList.add('current');
+
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          if (currentMode === 'practice' || examSubmitted) {
+            if (ans === q.answer) btn.classList.add('q-correct');
+            else btn.classList.add('q-wrong');
+          } else {
+            btn.classList.add('answered');
+          }
+        }
+
+        btn.addEventListener('click', () => {
+          currentIndex = idx;
+          resultCard.style.display = 'none';
+          questionCard.style.display = 'block';
+          renderCurrentQuestion();
+        });
+
+        questionGrid.appendChild(btn);
+      });
+    }
+
+    function updateActiveGridBtn() {
+      const buttons = questionGrid.querySelectorAll('.q-btn');
+      buttons.forEach((b, idx) => {
+        b.classList.toggle('current', idx === currentIndex);
+      });
+    }
+
+    function updateStats() {
+      let correct = 0;
+      let wrong = 0;
+      let answeredCount = 0;
+
+      filteredQuestions.forEach(q => {
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          answeredCount++;
+          if (ans === q.answer) correct++;
+          else wrong++;
+        }
+      });
+
+      if (currentMode === 'practice' || examSubmitted) {
+        statCorrect.textContent = correct;
+        statWrong.textContent = wrong;
+      } else {
+        statCorrect.textContent = answeredCount;
+        statWrong.textContent = 0;
+      }
+
+      statUnanswered.textContent = filteredQuestions.length - answeredCount;
+    }
+
+    function updateProgressBar() {
+      const answeredCount = filteredQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      const pct = (answeredCount / filteredQuestions.length) * 100;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function confirmSubmitExam() {
+      if (examSubmitted) return;
+      const answeredCount = filteredQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      const unans = filteredQuestions.length - answeredCount;
+
+      let msg = 'Bạn có chắc chắn muốn nộp bài?';
+      if (unans > 0) {
+        msg = `Bạn còn ${unans} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`;
+      }
+
+      if (confirm(msg)) {
+        submitExam();
+      }
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      examSubmitted = true;
+
+      let correct = 0;
+      filteredQuestions.forEach(q => {
+        if (userAnswers[q.id] === q.answer) correct++;
+      });
+
+      const total = filteredQuestions.length;
+      const score10 = ((correct / total) * 10).toFixed(1);
+      const pct = Math.round((correct / total) * 100);
+
+      document.getElementById('scoreCircle').style.setProperty('--score-pct', pct);
+      document.getElementById('scorePct').textContent = `${score10}/10`;
+      document.getElementById('scoreFraction').textContent = `Đúng ${correct}/${total} câu (${pct}%)`;
+
+      let feedback = '';
+      if (pct >= 90) feedback = 'Xuất sắc! Bạn đã nắm cực kỳ vững kiến thức Kinh tế vĩ mô!';
+      else if (pct >= 75) feedback = 'Rất tốt! Bạn đủ điều kiện đạt điểm cao trong kỳ thi chính thức.';
+      else if (pct >= 50) feedback = 'Khá ổn! Hãy xem lại các câu sai để củng cố thêm các công thức tính toán nhé.';
+      else feedback = 'Cần ôn tập thêm! Hãy đọc kỹ lại lý thuyết và các ví dụ giải chi tiết bên dưới.';
+
+      document.getElementById('resultFeedback').textContent = feedback;
+
+      questionCard.style.display = 'none';
+      resultCard.style.display = 'block';
+
+      renderQuestionGrid();
+      updateStats();
+    }
+
+    function renderStudyList() {
+      const prefixes = ['A', 'B', 'C', 'D'];
+      let html = '';
+
+      rawQuestions.forEach((q, idx) => {
+        html += `
+          <div class="study-item">
+            <div class="study-q-num">Câu ${idx + 1} (${q.chapterTitle})</div>
+            <div style="font-weight: 600; font-size: 1.05rem; margin-bottom: 0.75rem;">${q.question}${q.table || ''}</div>
+            <div class="study-options">
+              ${q.options.map((opt, oIdx) => `
+                <div class="study-opt ${oIdx === q.answer ? 'is-correct' : ''}">
+                  <strong>${prefixes[oIdx]}.</strong> ${opt} ${oIdx === q.answer ? '✅ (Đáp án đúng)' : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="explanation-box" style="display: block; margin-top: 0.75rem;">
+              <div class="explanation-header">💡 Giải thích chi tiết:</div>
+              <div class="explanation-content">${q.explanation}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      studyListView.innerHTML = html;
+    }
+
+    // Run Init
+    init();
+  </script>
+</body>
+</html>

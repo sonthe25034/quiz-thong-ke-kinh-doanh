@@ -26,6 +26,12 @@
 
 ---
 
+## 📈 Quiz Kinh Tế Vĩ Mô
+
+Trang [kinh-te-vi-mo.html](kinh-te-vi-mo.html) gồm 28 câu theo 4 chủ đề, có đủ ba chế độ như trên. Bấm 📚 ở góc phải để chuyển giữa hai môn.
+
+---
+
 ## 🚀 Chạy Cục Bộ (Local Setup)
 
 Không cần cài đặt thêm bất kỳ thư viện hay server nào:
