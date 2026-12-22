@@ -18,6 +18,9 @@
   - **Chương 3:** Thống kê mô tả: Các đại lượng số (Trung bình, Trung vị, Mode, Phương sai, Độ lệch chuẩn, Hệ số biến thiên, Hiệp phương sai).
   - **Chương 4:** Các hàm phân phối xác suất (Đều, Nhị thức, Poisson, Mũ, Chuẩn Z).
   - **Chương 6:** Ước lượng khoảng (Khoảng tin cậy, Sai số biên, Phân phối Student t).
+- 💾 **Tự lưu tiến độ luyện tập** trên trình duyệt; đổi chương hoặc tắt trang không mất bài.
+- ❗ **Câu từng sai:** gom các câu đã làm sai để luyện lại, làm đúng thì tự gỡ khỏi danh sách.
+- ⌨️ **Phím tắt:** 1–4 hoặc A–D chọn đáp án, ← → chuyển câu.
 - 🌓 **Giao diện hiện đại & Tối ưu:**
   - Hỗ trợ Dark Mode / Light Mode.
   - Hiệu ứng âm thanh sinh động (có thể bật/tắt).
